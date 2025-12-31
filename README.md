@@ -1,11 +1,14 @@
-# Fashion Trend Predictor (Global-first -> Country localization)
+# Fashion Trend Predictor
 
-This repo detects fashion trends globally (from text signals), then produces a country-level view:
-- local momentum
-- local lifecycle stage (Emerging/Rising/Peaking/Declining)
-- gap vs global stage
+A multi-source fashion trend pipeline that combines text + images to score trends, cluster similar signals, and train lightweight models (classification, forecasting, clustering) for decision support.
 
-## Quick start
+## What this repo delivers
+- Trend scoring: freshness decay, growth (log-diff), breadth bonus, and stage classification.
+- Trend de-duplication: TF-IDF + cosine similarity clustering to reduce clutter.
+- Image trends: CLIP tags + MMFashion attributes + OpenCV colors aggregated weekly.
+- Models: classification (LogReg/RF/XGBoost), forecasting (Prophet/ARIMA), and KMeans on CLIP embeddings.
+
+## Quick start (evaluator)
 
 ```bash
 # From repo root
@@ -14,30 +17,15 @@ python -m venv .venv
 # Mac/Linux: source .venv/bin/activate
 
 pip install -e ".[dev]"
-cp .env.example .env
 ```
 
-Run the sample pipeline (uses synthetic data for now):
+Optional extras (recommended for full pipeline):
 
 ```bash
-python -m ftp.cli run --config configs/pipeline.yaml
+pip install -e ".[sources,nlp,vision,modeling]"
 ```
 
-Run the Reddit ingestion (requires network access):
-
-```bash
-python -m ftp.cli run --config configs/pipeline.yaml --source reddit
-```
-
-Outputs land in `data/processed/` and `reports/`.
-
-## What exists today
-- A clean schema (Trend / Signal / TrendCountry)
-- A scoring module (momentum, breadth, decay) with simple, explainable math
-- A local demo run that generates fake signals and runs end-to-end
-
-
-## Large files (download separately)
+### Large files (download separately)
 The following assets are too large for GitHub and should be downloaded manually:
 - MMFashion checkpoint: <ADD_DRIVE_LINK_FOR_MMFASHION_CHECKPOINT>
 - Merged image archive: <ADD_DRIVE_LINK_FOR_IMAGE_ARCHIVE>
@@ -46,7 +34,39 @@ After download:
 1) Place the MMFashion checkpoint at `mmfashion/checkpoint/CateAttrPredict/resnet/global/epoch_40.pth`
 2) Extract images into `data/processed_merged/images/`
 
-## Next steps (when you're ready)
-- Plug real sources (Reddit / Google Trends / Instagram metadata / Pinterest)
-- Add country inference rules per platform
-- Add dashboard (Streamlit) or export to Excel/PowerPoint
+### Use the merged dataset (no reprocessing)
+The deduped, source-wise merged data is stored here:
+- `data/processed_merged/`
+- `data/processed_merged/manifest.json` (what was merged)
+
+### Run key pipelines
+Text sources (example):
+```bash
+python -m ftp.cli run --config configs/pipeline.yaml --source reddit
+python -m ftp.cli run --config configs/pipeline.yaml --source google_trends
+```
+
+Image trends (uses local images + MMFashion + CLIP):
+```bash
+python -m ftp.cli image-trends --config configs/pipeline.yaml
+```
+
+Model training (classification + forecasting + KMeans):
+```bash
+python -m ftp.cli models --config configs/pipeline.yaml --image-run data/processed/<RUN_ID>_image_trends
+```
+
+Outputs land in `data/processed/` (runs) and `reports/` (summaries/comparisons).
+
+## Configuration
+Edit `configs/pipeline.yaml` to adjust sources, thresholds, clustering, and modeling settings.
+
+Notes:
+- YouTube source requires an API key in `configs/pipeline.yaml` (sources.youtube.api_key).
+- Network access is required for live scraping (Reddit, Google Trends, Flickr, etc.).
+
+## Repo structure (high level)
+- `src/ftp/`: core pipeline, sources, scoring, clustering, modeling.
+- `configs/`: pipeline configuration.
+- `data/processed_merged/`: deduped, source-wise merged outputs.
+- `reports/`: comparisons, reports, and helper scripts.
