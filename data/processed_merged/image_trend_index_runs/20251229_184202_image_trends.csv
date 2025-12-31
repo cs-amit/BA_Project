@@ -1,0 +1,35 @@
+period_start,value,image_count,trend_score,dimension
+2025-12-23,unknown,30,30.0,style
+2025-12-23,beige,9,9.0,color
+2025-12-23,black,10,10.0,color
+2025-12-23,brown,4,4.0,color
+2025-12-23,gray,6,6.0,color
+2025-12-23,pink,1,1.0,color
+2025-12-23,plaid,1,1.0,pattern
+2025-12-23,solid,29,29.0,pattern
+2025-12-23,dress,10,10.0,category
+2025-12-23,jacket,4,4.0,category
+2025-12-23,pants,3,3.0,category
+2025-12-23,shirt,1,1.0,category
+2025-12-23,skirt,2,2.0,category
+2025-12-23,sneakers,3,3.0,category
+2025-12-23,unknown,7,7.0,category
+2025-12-23,unknown,30,30.0,fabric
+2025-12-23,oversized,1,1.0,fit
+2025-12-23,unknown,27,27.0,fit
+2025-12-23,wide leg,2,2.0,fit
+2025-12-23,maxi,2,2.0,length
+2025-12-23,midi,5,5.0,length
+2025-12-23,unknown,23,23.0,length
+2025-12-23,halter neck,1,1.0,neckline
+2025-12-23,unknown,29,29.0,neckline
+2025-12-23,short sleeve,1,1.0,sleeve
+2025-12-23,sleeveless,1,1.0,sleeve
+2025-12-23,unknown,28,28.0,sleeve
+2025-12-23,pleated,8,8.0,detail
+2025-12-23,unknown,22,22.0,detail
+2025-12-23,athleisure,1,1.0,occasion
+2025-12-23,chic,1,1.0,occasion
+2025-12-23,streetwear,2,2.0,occasion
+2025-12-23,unknown,25,25.0,occasion
+2025-12-23,vintage,1,1.0,occasion

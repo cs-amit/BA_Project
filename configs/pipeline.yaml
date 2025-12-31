@@ -1,0 +1,665 @@
+project:
+  name: fashion-trend-predictor
+  timezone: "UTC"
+  run_id: null  # leave null; CLI will auto-fill
+
+windows:
+  # momentum windows (days)
+  current_days: 7
+  previous_days: 7
+  lookback_days: 28
+
+decay:
+  half_life_days: 14
+
+thresholds:
+  platform_presence_min_volume: 10.0
+  min_platforms_for_breadth_bonus: 2
+
+trend_filter:
+  enabled: true
+  min_token_len: 3
+  min_tokens: 1
+  max_tokens: 6
+  max_length: 64
+  fallback_to_text_snippet: true
+  require_fashion_term: true
+  fashion_terms_path: "data/aux/fashion_terms.txt"
+  fashion_terms:
+    - "accessory"
+    - "accessories"
+    - "apparel"
+    - "bag"
+    - "bags"
+    - "belt"
+    - "blazer"
+    - "blouse"
+    - "boots"
+    - "cardigan"
+    - "coat"
+    - "cotton"
+    - "denim"
+    - "dress"
+    - "fashion"
+    - "hat"
+    - "heel"
+    - "heels"
+    - "hoodie"
+    - "jacket"
+    - "jean"
+    - "jeans"
+    - "knit"
+    - "leather"
+    - "linen"
+    - "loafers"
+    - "outfit"
+    - "pants"
+    - "shirt"
+    - "shoes"
+    - "shorts"
+    - "skirt"
+    - "sneaker"
+    - "sneakers"
+    - "sock"
+    - "socks"
+    - "style"
+    - "streetwear"
+    - "suit"
+    - "sweater"
+    - "tee"
+    - "tshirt"
+    - "top"
+    - "trousers"
+    - "wear"
+    - "wearing"
+  semantic:
+    enabled: true
+    model: "en_core_web_md"
+    similarity_threshold: 0.45
+    max_terms: 12
+    seed_terms:
+      - "fashion"
+      - "clothing"
+      - "apparel"
+      - "outfit"
+      - "style"
+      - "streetwear"
+      - "runway"
+      - "couture"
+      - "designer"
+      - "denim"
+      - "sneakers"
+      - "jacket"
+      - "dress"
+      - "shirt"
+      - "pants"
+      - "shoes"
+
+trend_clustering:
+  enabled: true
+  similarity_threshold: 0.78
+  min_cluster_size: 2
+  max_features: 3000
+  ngram_min: 1
+  ngram_max: 2
+  use_text_snippet: true
+  max_snippets_per_trend: 3
+
+modeling:
+  label_quantile: 0.8
+  min_points: 2
+  horizon_weeks: 4
+  kmeans_k: 8
+  cluster_trend_key: "category"
+  random_state: 42
+
+outputs:
+  trend_example_max: 3
+
+pipeline:
+  sources:
+    - "reddit"
+    - "google_trends"
+    - "reddit_images"
+    - "flickr_public"
+  run_image_trends: false
+
+reporting:
+  labels_path: "data/aux/trend_labels.csv"
+
+trend_filter_overrides:
+  fashion_rss:
+    enabled: false
+  reddit_images:
+    enabled: false
+  twitter_images:
+    enabled: false
+  flickr_public:
+    enabled: false
+  image_folder:
+    enabled: false
+  mmfashion:
+    enabled: false
+
+source_overrides:
+  youtube:
+    windows:
+      current_days: 30
+      previous_days: 30
+
+platforms:
+  - name: reddit
+    weight: 1.0
+  - name: google_trends
+    weight: 1.0
+  - name: twitter
+    weight: 1.0
+  - name: instagram
+    weight: 1.0
+  - name: pinterest
+    weight: 1.0
+
+staging:
+  emerging:
+    min_growth: 0.05
+    min_volume: 20.0
+  rising:
+    min_growth: 0.12
+    min_volume: 80.0
+  peaking:
+    max_growth: 0.06
+    min_volume: 200.0
+
+sources:
+  reddit:
+    subreddits:
+      - "fashion"
+      - "streetwear"
+      - "femalefashionadvice"
+      - "malefashionadvice"
+      - "mensfashion"
+      - "womensstreetwear"
+      - "Outfits"
+      - "outfits"
+      - "outfitsforwork"
+      - "capsulewardrobe"
+      - "frugalmalefashion"
+      - "goodyearwelt"
+      - "sneakers"
+      - "rawdenim"
+      - "streetwearfits"
+      - "SneakerFits"
+      - "malefashion"
+      - "techwearclothing"
+      - "streetwearstartup"
+      - "streetwearcirclejerk"
+      - "vintagefashion"
+      - "ethicalfashion"
+    limit_per_subreddit: 120
+    max_pages: 2
+    sort: "new"
+    time_filter: "week"
+    include_nsfw: false
+    trend_id_mode: "keywords"
+    keyword_min_len: 4
+    keyword_max: 2
+    keyword_source: "title_body_comments"
+    include_body: true
+    include_top_comments: false
+    top_comments_limit: 3
+    user_agent: "fashion-trend-predictor/0.1 (by u/your-username)"
+    request_sleep_seconds: 0.2
+    max_retries: 0
+    retry_wait_seconds: 2
+    skip_on_error: true
+    request_timeout: 5
+  google_trends:
+    keywords:
+      - "ankle boots"
+      - "athleisure"
+      - "ballet flats"
+      - "beanie"
+      - "belt bag"
+      - "blazer"
+      - "bomber jacket"
+      - "bootcut jeans"
+      - "boxy fit"
+      - "bucket hat"
+      - "cable knit sweater"
+      - "cargo pants"
+      - "cardigan"
+      - "cashmere sweater"
+      - "chelsea boots"
+      - "chinos"
+      - "chunky sneakers"
+      - "clogs"
+      - "corduroy pants"
+      - "corset top"
+      - "cropped blazer"
+      - "cropped hoodie"
+      - "cropped jacket"
+      - "culottes"
+      - "denim jacket"
+      - "denim skirt"
+      - "denim shorts"
+      - "double breasted suit"
+      - "down jacket"
+      - "dress pants"
+      - "dungarees"
+      - "faux leather jacket"
+      - "fleece jacket"
+      - "flannel shirt"
+      - "flare jeans"
+      - "halter top"
+      - "high rise jeans"
+      - "hoodie"
+      - "linen shirt"
+      - "linen trousers"
+      - "loafers"
+      - "maxi dress"
+      - "midi skirt"
+      - "mini skirt"
+      - "mom jeans"
+      - "oversized blazer"
+      - "oversized shirt"
+      - "padded shoulders"
+      - "parka"
+      - "peacoat"
+      - "pencil skirt"
+      - "pleated skirt"
+      - "puffer jacket"
+      - "pullover sweater"
+      - "quilted jacket"
+      - "ribbed knit top"
+      - "running shoes"
+      - "satin skirt"
+      - "satin slip dress"
+      - "shearling jacket"
+      - "shirt dress"
+      - "shoe boots"
+      - "shorts"
+      - "skinny jeans"
+      - "slip dress"
+      - "sneakers"
+      - "sock boots"
+      - "sports bra"
+      - "straight leg jeans"
+      - "streetwear"
+      - "suit"
+      - "sweatpants"
+      - "sweater vest"
+      - "tailored coat"
+      - "tank top"
+      - "tennis skirt"
+      - "thermal top"
+      - "tote bag"
+      - "trench coat"
+      - "trousers"
+      - "turtleneck"
+      - "utility jacket"
+      - "varsity jacket"
+      - "vest"
+      - "wide leg jeans"
+      - "wool coat"
+      - "work boots"
+      - "wrap dress"
+      - "y2k fashion"
+    geo:
+      - "US"
+    timeframe: "today 12-m"
+    hl: "en-US"
+    tz: 0
+    category: 0
+    max_keywords: 4
+    expand_related: true
+    related_top_n: 4
+    related_max_total: 80
+    related_use_rising: true
+    use_trending_searches: true
+    trending_pn: "united_states"
+    trending_max: 30
+    trending_require_fashion_term: true
+    fashion_terms_path: "data/aux/fashion_terms.txt"
+    seed_cache_use: true
+    seed_cache_add: true
+    seed_cache_max: 500
+    seed_cache_path: "data/aux/google_trends_seed_terms.txt"
+    request_sleep_seconds: 0
+    max_retries: 2
+    retry_wait_seconds: 5
+    skip_on_error: true
+    max_batches: 6
+  pinterest_trends:
+    url: "https://trends.pinterest.com/"
+    urls:
+      - "https://trends.pinterest.com/"
+    max_terms: 100
+    country: "US"
+    user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    accept_language: "en-US,en;q=0.9"
+    fallback_terms_path: "data/aux/google_trends_seed_terms.txt"
+    fallback_terms_max: 100
+    allow_empty: true
+    debug_html_path: "data/aux/pinterest_trends.html"
+    # debug_json_path: "data/aux/pinterest_trends_terms.json"
+  fashion_rss:
+    platform: "fashion_rss"
+    max_items_per_feed: 50
+    feeds:
+      - "https://www.vogue.com/feed/rss"
+      - "https://www.harpersbazaar.com/rss/all.xml/"
+      - "https://www.elle.com/rss/all.xml/"
+      - "https://www.gq.com/feed/rss"
+      - "https://hypebeast.com/tags/fashion/feed"
+      - "https://www.highsnobiety.com/tag/fashion/feed/"
+      - "https://fashionista.com/.rss/full/"
+      - "https://wwd.com/fashion/feed/"
+  youtube:
+    api_key: "AIzaSyCxCqPN64r8he6J_ICUAJ1tS3rKAqlJyZw"  # set your YouTube Data API v3 key
+    region_code: "US"
+    order: "date"
+    max_results_per_query: 15
+    published_after_days: 90
+    queries:
+      - "streetwear trends"
+      - "fashion trends 2025"
+      - "denim trends"
+      - "winter outfit ideas"
+      - "summer outfits"
+      - "sneaker trends"
+    trend_id_mode: "fashion_phrase"
+    max_phrase_words: 5
+    spacy_model: "en_core_web_md"
+  image_folder:
+    root_dir: "data/images"
+    glob: "**/*.jpg"
+    max_images: 200
+    platform: "image_folder"
+    country: "US"
+    clip_model: "ViT-B-32"
+    clip_pretrained: "openai"
+    clip_top_k: 3
+    labels_path: "data/aux/clip_labels.txt"
+  reddit_images:
+    subreddits:
+      - "fashion"
+      - "streetwear"
+      - "femalefashionadvice"
+      - "malefashionadvice"
+      - "Outfits"
+      - "sneakers"
+      - "streetwearfits"
+      - "SneakerFits"
+      - "mensfashion"
+      - "womensstreetwear"
+      - "capsulewardrobe"
+      - "outfitsforwork"
+      - "frugalmalefashion"
+      - "goodyearwelt"
+      - "techwearclothing"
+      - "vintagefashion"
+      - "ethicalfashion"
+    limit_per_subreddit: 80
+    max_pages: 3
+    sort: "new"
+    time_filter: "week"
+    include_nsfw: false
+    download_dir: "data/aux/reddit_images"
+    max_images: 350
+    image_timeout: 20
+    platform: "reddit_images"
+    country: "US"
+    clip_model: "ViT-B-32"
+    clip_pretrained: "openai"
+    clip_top_k: 3
+    labels_path: "data/aux/clip_labels.txt"
+  flickr_public:
+    url: "https://www.flickr.com/services/feeds/photos_public.gne"
+    tags:
+      - "fashion"
+      - "streetwear"
+      - "outfit"
+      - "sneakers"
+      - "streetstyle"
+      - "runway"
+      - "lookbook"
+      - "fashionweek"
+      - "ootd"
+    tagmode: "all"
+    lang: "en-us"
+    download_dir: "data/aux/flickr_images"
+    max_images: 350
+    image_timeout: 20
+    platform: "flickr_public"
+    country: "US"
+    clip_model: "ViT-B-32"
+    clip_pretrained: "openai"
+    clip_top_k: 3
+    labels_path: "data/aux/clip_labels.txt"
+  mmfashion:
+    root_dir: "data/images"
+    glob: "**/*.jpg"
+    max_images: 200
+    platform: "mmfashion"
+    country: "US"
+    config_path: "mmfashion/configs/category_attribute_predict/global_predictor_resnet.py"
+    checkpoint_path: "mmfashion/checkpoint/CateAttrPredict/resnet/global/epoch_40.pth"
+    device: "cuda:0"
+    label_path: "mmfashion/data/Attr_Predict/Anno_fine/list_attr_cloth.txt"
+    cate_label_path: "mmfashion/data/Attr_Predict/Anno_fine/list_category_cloth.txt"
+  twitter:
+    accounts:
+      - "voguemagazine"
+      - "harpersbazaarus"
+      - "ellemagazine"
+      - "GQMagazine"
+      - "Hypebeast"
+      - "Highsnobiety"
+      - "ComplexStyle"
+      - "SneakerNews"
+      - "StyleCaster"
+      - "Fashionista_com"
+      - "wwd"
+      - "TheCut"
+      - "TeenVogue"
+      - "refinery29"
+      - "WhoWhatWear"
+    queries:
+      - "streetwear trend"
+      - "fashion trends"
+      - "sneaker drop"
+      - "runway look"
+      - "outfit inspiration"
+      - "denim trend"
+      - "quiet luxury"
+      - "old money style"
+      - "y2k fashion"
+      - "athleisure"
+    max_tweets_per_account: 50
+    max_tweets_per_query: 50
+    since_days: 30
+    lang: "en"
+    include_retweets: false
+    include_replies: false
+    use_snscrape: false
+    use_nitter: true
+    trend_id_mode: "keywords"
+    keyword_min_len: 4
+    keyword_max: 2
+    platform: "twitter"
+  twitter_images:
+    accounts:
+      - "voguemagazine"
+      - "harpersbazaarus"
+      - "ellemagazine"
+      - "GQMagazine"
+      - "Hypebeast"
+      - "Highsnobiety"
+      - "ComplexStyle"
+      - "SneakerNews"
+      - "StyleCaster"
+      - "Fashionista_com"
+      - "wwd"
+      - "TheCut"
+      - "TeenVogue"
+      - "refinery29"
+      - "WhoWhatWear"
+    queries:
+      - "streetwear outfit"
+      - "runway look"
+      - "sneaker on feet"
+      - "outfit inspo"
+      - "fashion editorial"
+      - "denim outfit"
+      - "styling tips"
+      - "fashion week street style"
+    max_tweets_per_account: 60
+    max_tweets_per_query: 60
+    since_days: 30
+    lang: "en"
+    include_retweets: false
+    include_replies: false
+    use_snscrape: false
+    use_nitter: true
+    download_dir: "data/aux/twitter_images"
+    max_images: 400
+    image_timeout: 20
+    platform: "twitter_images"
+    country: "US"
+    clip_model: "ViT-B-32"
+    clip_pretrained: "openai"
+    clip_top_k: 3
+    labels_path: "data/aux/clip_labels.txt"
+    request_sleep_seconds: 0.2
+    max_retries: 0
+    retry_wait_seconds: 2
+    skip_on_error: true
+    request_timeout: 5
+
+image_trends:
+  root_dir:
+    - "data/aux/reddit_images"
+    - "data/aux/twitter_images"
+    - "data/aux/flickr_images"
+  glob:
+    - "**/*.jpg"
+    - "**/*.jpeg"
+    - "**/*.png"
+  max_images: 60
+  mmfashion_max_images: 50
+  source_name: "mixed_social_images"
+  week_freq: "W-MON"
+  use_mmfashion: true
+  use_clip: true
+  use_opencv: true
+  save_clip_embeddings: true
+  color_k: 3
+  trend_dimensions:
+    - "style"
+    - "color"
+    - "pattern"
+    - "category"
+    - "fabric"
+    - "fit"
+    - "length"
+    - "neckline"
+    - "sleeve"
+    - "detail"
+    - "occasion"
+  label_groups:
+    category:
+      - "dress"
+      - "skirt"
+      - "shirt"
+      - "t-shirt"
+      - "blouse"
+      - "pants"
+      - "jeans"
+      - "shorts"
+      - "jacket"
+      - "coat"
+      - "sneakers"
+      - "boots"
+    fabric:
+      - "denim"
+      - "leather"
+      - "faux leather"
+      - "suede"
+      - "wool"
+      - "cotton"
+      - "linen"
+      - "silk"
+      - "satin"
+      - "knit"
+      - "cashmere"
+      - "corduroy"
+      - "chiffon"
+    fit:
+      - "oversized"
+      - "slim fit"
+      - "tailored"
+      - "cropped"
+      - "high waist"
+      - "low rise"
+      - "wide leg"
+      - "straight leg"
+      - "skinny"
+      - "bootcut"
+      - "flare"
+    length:
+      - "mini"
+      - "midi"
+      - "maxi"
+    neckline:
+      - "v neck"
+      - "crew neck"
+      - "turtleneck"
+      - "square neck"
+      - "halter neck"
+      - "off shoulder"
+    sleeve:
+      - "sleeveless"
+      - "short sleeve"
+      - "long sleeve"
+      - "puff sleeve"
+    detail:
+      - "pleated"
+      - "ruffle"
+      - "lace"
+      - "embroidery"
+      - "button down"
+      - "zipper"
+      - "quilted"
+    occasion:
+      - "streetwear"
+      - "casual"
+      - "formal"
+      - "party"
+      - "office wear"
+      - "workwear"
+      - "athleisure"
+      - "boho"
+      - "preppy"
+      - "vintage"
+      - "minimal"
+      - "chic"
+      - "sporty"
+      - "classic"
+  pattern_keywords:
+    - "striped"
+    - "stripe"
+    - "plaid"
+    - "check"
+    - "checked"
+    - "gingham"
+    - "polka"
+    - "dot"
+    - "floral"
+    - "animal"
+    - "leopard"
+    - "zebra"
+    - "camo"
+    - "camouflage"
+    - "paisley"
+    - "print"
+    - "printed"

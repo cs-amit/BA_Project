@@ -1,0 +1,300 @@
+trend_id,example_rank,text_snippet,run_id
+gt:cargo-pants,1,cargo pants,20251226_073224
+gt:denim-jacket,1,denim jacket,20251226_073224
+gt:hoodie,1,hoodie,20251226_073224
+gt:linen-shirt,1,linen shirt,20251226_073224
+gt:loafers,1,loafers,20251226_073224
+gt:maxi-dress,1,maxi dress,20251226_073224
+gt:puffer-jacket,1,puffer jacket,20251226_073224
+gt:satin-skirt,1,satin skirt,20251226_073224
+gt:sneakers,1,sneakers,20251226_073224
+gt:wide-leg-jeans,1,wide leg jeans,20251226_073224
+gt:ankle-boots,1,ankle boots,20251226_121204
+gt:ankle-boots-women,1,ankle boots women,20251226_121204
+gt:ankle-heel-boots,1,ankle heel boots,20251226_121204
+gt:athleisure-shoes,1,athleisure shoes,20251226_121204
+gt:athleisure-wear,1,athleisure wear,20251226_121204
+gt:baerskin-cargo-pants,1,baerskin cargo pants,20251226_121204
+gt:baggy-cargo-pants,1,baggy cargo pants,20251226_121204
+gt:ballet-shoes,1,ballet shoes,20251226_121204
+gt:beanie-hat,1,beanie hat,20251226_121204
+gt:bearskin-cargo-pants,1,bearskin cargo pants,20251226_121204
+gt:belt-bag,1,belt bag,20251226_121204
+gt:belt-bag-women,1,belt bag women,20251226_121204
+gt:black-belt-bag,1,black belt bag,20251226_121204
+gt:black-blazer,1,black blazer,20251226_121204
+gt:black-bomber-jacket,1,black bomber jacket,20251226_121204
+gt:black-boots,1,black boots,20251226_121204
+gt:black-boots-ankle,1,black boots ankle,20251226_121204
+gt:black-bucket-hat,1,black bucket hat,20251226_121204
+gt:black-cardigan,1,black cardigan,20251226_121204
+gt:black-cashmere-sweater,1,black cashmere sweater,20251226_121204
+gt:blazer,1,blazer,20251226_121204
+gt:blazer-2025,1,blazer 2025,20251226_121204
+gt:blazer-dress,1,blazer dress,20251226_121204
+gt:blazer-game,1,blazer game,20251226_121204
+gt:blazer-jacket,1,blazer jacket,20251226_121204
+gt:blazer-marron,1,blazer marron,20251226_121204
+gt:blazer-men,1,blazer men,20251226_121204
+gt:blazer-nike,1,blazer nike,20251226_121204
+gt:blonde-blazer,1,blonde blazer,20251226_121204
+gt:bomber-jacket,1,bomber jacket,20251226_121204
+gt:bomber-jacket-leather,1,bomber jacket leather,20251226_121204
+gt:bomber-jacket-men,1,bomber jacket men,20251226_121204
+gt:bootcut-black-jeans,1,bootcut black jeans,20251226_121204
+gt:bootcut-jeans,1,bootcut jeans,20251226_121204
+gt:bootcut-jeans-for-women,1,bootcut jeans for women,20251226_121204
+gt:bootcut-jeans-hombre,1,bootcut jeans hombre,20251226_121204
+gt:bootcut-jeans-men,1,bootcut jeans men,20251226_121204
+gt:bootcut-jeans-mens,1,bootcut jeans mens,20251226_121204
+gt:bootcut-jeans-women,1,bootcut jeans women,20251226_121204
+gt:boxy-fit-hoodie,1,boxy fit hoodie,20251226_121204
+gt:boxy-fit-jacket,1,boxy fit jacket,20251226_121204
+gt:boxy-fit-shirt,1,boxy fit shirt,20251226_121204
+gt:brown-ankle-boots-women,1,brown ankle boots women,20251226_121204
+gt:brown-blazer-women,1,brown blazer women,20251226_121204
+gt:brown-bomber-jacket,1,brown bomber jacket,20251226_121204
+gt:brown-boots,1,brown boots,20251226_121204
+gt:brown-cardigan,1,brown cardigan,20251226_121204
+gt:brown-suede-ankle-boots,1,brown suede ankle boots,20251226_121204
+gt:brown-suede-bomber-jacket,1,brown suede bomber jacket,20251226_121204
+gt:bucket-hat,1,bucket hat,20251226_121204
+gt:bucket-hat-men,1,bucket hat men,20251226_121204
+gt:bucket-hat-mens,1,bucket hat mens,20251226_121204
+gt:bucket-hat-nike,1,bucket hat nike,20251226_121204
+gt:bucket-hat-oasis,1,bucket hat oasis,20251226_121204
+gt:butter-yellow-cardigan,1,butter yellow cardigan,20251226_121204
+gt:cable-knit-sweater,1,cable knit sweater,20251226_121204
+gt:cable-knit-sweater-women,1,cable knit sweater women,20251226_121204
+gt:cardigan,1,cardigan,20251226_121204
+gt:cardigan-sweater,1,cardigan sweater,20251226_121204
+gt:cardigan-women,1,cardigan women,20251226_121204
+gt:cargo-jeans,1,cargo jeans,20251226_121204
+gt:cargo-pants-black,1,cargo pants black,20251226_121204
+gt:cargo-pants-for-men,1,cargo pants for men,20251226_121204
+gt:cargo-pants-women,1,cargo pants women,20251226_121204
+gt:cashmere-cardigan,1,cashmere cardigan,20251226_121204
+gt:cashmere-cardigan-women,1,cashmere cardigan women,20251226_121204
+gt:cashmere-sweater,1,cashmere sweater,20251226_121204
+gt:cashmere-sweater-men,1,cashmere sweater men,20251226_121204
+gt:cashmere-sweater-mens,1,cashmere sweater mens,20251226_121204
+gt:cashmere-wool-sweater,1,cashmere wool sweater,20251226_121204
+gt:celine-bootcut-jeans,1,celine bootcut jeans,20251226_121204
+gt:chelsea-boots,1,chelsea boots,20251226_121204
+gt:chevy-blazer,1,chevy blazer,20251226_121204
+gt:chevy-blazer-2025,1,chevy blazer 2025,20251226_121204
+gt:christmas-cardigan-women,1,christmas cardigan women,20251226_121204
+gt:chunky-sneakers,1,chunky sneakers,20251226_121204
+gt:corduroy-pants,1,corduroy pants,20251226_121204
+gt:corset-top,1,corset top,20251226_121204
+gt:cotton-cargo-pants-for-men,1,cotton cargo pants for men,20251226_121204
+gt:crochet-bucket-hat,1,crochet bucket hat,20251226_121204
+gt:cropped-blazer,1,cropped blazer,20251226_121204
+gt:cropped-hoodie,1,cropped hoodie,20251226_121204
+gt:cropped-jacket,1,cropped jacket,20251226_121204
+gt:denim-shorts,1,denim shorts,20251226_121204
+gt:denim-skirt,1,denim skirt,20251226_121204
+gt:double-breasted-suit,1,double breasted suit,20251226_121204
+gt:down-jacket,1,down jacket,20251226_121204
+gt:dress-pants,1,dress pants,20251226_121204
+gt:eagles-bomber-jacket,1,eagles bomber jacket,20251226_121204
+gt:eagles-bucket-hat,1,eagles bucket hat,20251226_121204
+gt:everywhere-belt-bag,1,everywhere belt bag,20251226_121204
+gt:faux-leather-jacket,1,faux leather jacket,20251226_121204
+gt:faux-suede-bomber-jacket,1,faux suede bomber jacket,20251226_121204
+gt:flannel-shirt,1,flannel shirt,20251226_121204
+gt:flare-jeans,1,flare jeans,20251226_121204
+gt:fleece-jacket,1,fleece jacket,20251226_121204
+gt:fuzzy-lululemon-belt-bag,1,fuzzy lululemon belt bag,20251226_121204
+gt:gold-ankle-boots,1,gold ankle boots,20251226_121204
+gt:halter-top,1,halter top,20251226_121204
+gt:hat,1,hat,20251226_121204
+gt:high-rise-jeans,1,high rise jeans,20251226_121204
+gt:hiking-pants,1,hiking pants,20251226_121204
+gt:hollister-cable-knit-sweater,1,hollister cable knit sweater,20251226_121204
+gt:jason-wu-cashmere-sweater,1,jason wu cashmere sweater,20251226_121204
+gt:jeans-for-women,1,jeans for women,20251226_121204
+gt:knit-cardigan,1,knit cardigan,20251226_121204
+gt:large-belt-bag,1,large belt bag,20251226_121204
+gt:leather-ankle-boots,1,leather ankle boots,20251226_121204
+gt:leather-belt-bag,1,leather belt bag,20251226_121204
+gt:leather-bomber,1,leather bomber,20251226_121204
+gt:leather-jacket,1,leather jacket,20251226_121204
+gt:leopard-bucket-hat,1,leopard bucket hat,20251226_121204
+gt:leopard-print-bucket-hat,1,leopard print bucket hat,20251226_121204
+gt:levi-wedgie-bootcut-jeans,1,levi wedgie bootcut jeans,20251226_121204
+gt:levis-bootcut-jeans,1,levis bootcut jeans,20251226_121204
+gt:levis-jeans,1,levis jeans,20251226_121204
+gt:liam-gallagher-bucket-hat,1,liam gallagher bucket hat,20251226_121204
+gt:linen-trousers,1,linen trousers,20251226_121204
+gt:long-cardigan,1,long cardigan,20251226_121204
+gt:lover-cardigan,1,lover cardigan,20251226_121204
+gt:lulu-everywhere-belt-bag,1,lulu everywhere belt bag,20251226_121204
+gt:lululemon-bag,1,lululemon bag,20251226_121204
+gt:lululemon-bag-belt,1,lululemon bag belt,20251226_121204
+gt:lululemon-belt-bag-price,1,lululemon belt bag price,20251226_121204
+gt:lululemon-disney-belt-bag,1,lululemon disney belt bag,20251226_121204
+gt:lululemon-everywhere-belt-bag,1,lululemon everywhere belt bag,20251226_121204
+gt:lululemon-sherpa-belt-bag,1,lululemon sherpa belt bag,20251226_121204
+gt:maxhosa-bucket-hat,1,maxhosa bucket hat,20251226_121204
+gt:men-cable-knit-sweater,1,men cable knit sweater,20251226_121204
+gt:men-cargo-pants,1,men cargo pants,20251226_121204
+gt:mens-bomber-jacket,1,mens bomber jacket,20251226_121204
+gt:mens-cargo-pants,1,mens cargo pants,20251226_121204
+gt:mens-cashmere-sweater,1,mens cashmere sweater,20251226_121204
+gt:midi-skirt,1,midi skirt,20251226_121204
+gt:mini-skirt,1,mini skirt,20251226_121204
+gt:mom-jeans,1,mom jeans,20251226_121204
+gt:nike-blazer-roam-mid,1,nike blazer roam mid,20251226_121204
+gt:nike-bucket-hat,1,nike bucket hat,20251226_121204
+gt:oasis-adidas-bucket-hat,1,oasis adidas bucket hat,20251226_121204
+gt:oversized-blazer,1,oversized blazer,20251226_121204
+gt:oversized-shirt,1,oversized shirt,20251226_121204
+gt:pants-for-men,1,pants for men,20251226_121204
+gt:pencil-skirt,1,pencil skirt,20251226_121204
+gt:pleated-skirt,1,pleated skirt,20251226_121204
+gt:pointed-ankle-boots,1,pointed ankle boots,20251226_121204
+gt:polo-cable-knit-sweater,1,polo cable knit sweater,20251226_121204
+gt:polo-sweater,1,polo sweater,20251226_121204
+gt:pullover-sweater,1,pullover sweater,20251226_121204
+gt:quilted-jacket,1,quilted jacket,20251226_121204
+gt:quince-cardigan,1,quince cardigan,20251226_121204
+gt:quince-mongolian-cashmere-sweater,1,quince mongolian cashmere sweater,20251226_121204
+gt:ralph-lauren-sweater,1,ralph lauren sweater,20251226_121204
+gt:ribbed-knit-top,1,ribbed knit top,20251226_121204
+gt:running-shoes,1,running shoes,20251226_121204
+gt:satin-slip-dress,1,satin slip dress,20251226_121204
+gt:shearling-jacket,1,shearling jacket,20251226_121204
+gt:shirt-dress,1,shirt dress,20251226_121204
+gt:shoe-boots,1,shoe boots,20251226_121204
+gt:shorts,1,shorts,20251226_121204
+gt:skinny-jeans,1,skinny jeans,20251226_121204
+gt:slip-dress,1,slip dress,20251226_121204
+gt:sock-boots,1,sock boots,20251226_121204
+gt:straight-leg-jeans,1,straight leg jeans,20251226_121204
+gt:straw-bucket-hat-women,1,straw bucket hat women,20251226_121204
+gt:streetwear,1,streetwear,20251226_121204
+gt:suede-ankle-boots-women,1,suede ankle boots women,20251226_121204
+gt:suede-bomber-jacket,1,suede bomber jacket,20251226_121204
+gt:suede-bomber-jacket-women,1,suede bomber jacket women,20251226_121204
+gt:suede-jacket,1,suede jacket,20251226_121204
+gt:suit,1,suit,20251226_121204
+gt:sweater,1,sweater,20251226_121204
+gt:sweater-vest,1,sweater vest,20251226_121204
+gt:t-shirt-boxy-fit,1,t shirt boxy fit,20251226_121204
+gt:tactical-cargo-pants,1,tactical cargo pants,20251226_121204
+gt:tailored-coat,1,tailored coat,20251226_121204
+gt:tank-top,1,tank top,20251226_121204
+gt:taylor-swift-lover-cardigan,1,taylor swift lover cardigan,20251226_121204
+gt:tennis-skirt,1,tennis skirt,20251226_121204
+gt:the-bag-belt,1,the bag belt,20251226_121204
+gt:thermal-top,1,thermal top,20251226_121204
+gt:top-athleisure-brands,1,top athleisure brands,20251226_121204
+gt:tote-bag,1,tote bag,20251226_121204
+gt:trench-coat,1,trench coat,20251226_121204
+gt:trousers,1,trousers,20251226_121204
+gt:utility-jacket,1,utility jacket,20251226_121204
+gt:varsity-jacket,1,varsity jacket,20251226_121204
+gt:waterproof-ankle-boots-women,1,waterproof ankle boots women,20251226_121204
+gt:weekday-bootcut-jeans,1,weekday bootcut jeans,20251226_121204
+gt:white-bucket-hat,1,white bucket hat,20251226_121204
+gt:white-cable-knit-sweater,1,white cable knit sweater,20251226_121204
+gt:white-cardigan,1,white cardigan,20251226_121204
+gt:women-blazer,1,women blazer,20251226_121204
+gt:women-bomber-jacket,1,women bomber jacket,20251226_121204
+gt:women-cashmere-sweater,1,women cashmere sweater,20251226_121204
+gt:womens-ankle-boots,1,womens ankle boots,20251226_121204
+gt:womens-boots,1,womens boots,20251226_121204
+gt:womens-cardigan,1,womens cardigan,20251226_121204
+gt:wool-coat,1,wool coat,20251226_121204
+gt:wool-sweater,1,wool sweater,20251226_121204
+gt:work-boots,1,work boots,20251226_121204
+gt:wrap-dress,1,wrap dress,20251226_121204
+gt:y2k-fashion,1,y2k fashion,20251226_121204
+gt:yellow-cardigan,1,yellow cardigan,20251226_121204
+gt:zara-suede-bomber-jacket,1,zara suede bomber jacket,20251226_121204
+gt:adidas-taekwondo,1,adidas taekwondo,20251229_002444
+gt:adidas-taekwondo-mei-ballet,1,adidas taekwondo mei ballet,20251229_002444
+gt:aritzia-cardigan,1,aritzia cardigan,20251229_002444
+gt:athleisure-brand,1,athleisure brand,20251229_002444
+gt:athleisure-women,1,athleisure women,20251229_002444
+gt:ballet-flats-black,1,ballet flats black,20251229_002444
+gt:ballet-flats-chanel,1,ballet flats chanel,20251229_002444
+gt:ballet-flats-women,1,ballet flats women,20251229_002444
+gt:beanie,1,beanie,20251229_002444
+gt:beanie-babies,1,beanie babies,20251229_002444
+gt:beanie-baby,1,beanie baby,20251229_002444
+gt:beanie-baby-birthday-calendar,1,beanie baby birthday calendar,20251229_002444
+gt:beanie-baby-birthdays,1,beanie baby birthdays,20251229_002444
+gt:beanie-boo,1,beanie boo,20251229_002444
+gt:beanie-boo-calendar,1,beanie boo calendar,20251229_002444
+gt:beanie-bubble-up,1,beanie bubble up,20251229_002444
+gt:belt-bag-lululemon,1,belt bag lululemon,20251229_002444
+gt:beyond-yoga,1,beyond yoga,20251229_002444
+gt:birthday-beanie,1,birthday beanie,20251229_002444
+gt:black-beanie,1,black beanie,20251229_002444
+gt:block-heel-ankle-boots,1,block heel ankle boots,20251229_002444
+gt:bomber-leather-jacket,1,bomber leather jacket,20251229_002444
+gt:boxy-fit,1,boxy fit,20251229_002444
+gt:boxy-fit-hombre,1,boxy fit hombre,20251229_002444
+gt:boxy-fit-shirts,1,boxy fit shirts,20251229_002444
+gt:boxy-fit-t-shirt,1,boxy fit t shirt,20251229_002444
+gt:boxy-fit-t-shirt,2,boxy fit t-shirt,20251229_002444
+gt:boxy-shirt,1,boxy shirt,20251229_002444
+gt:brown-ankle-boots,1,brown ankle boots,20251229_002444
+gt:brown-boots-women,1,brown boots women,20251229_002444
+gt:brown-leather-ankle-boots-women,1,brown leather ankle boots women,20251229_002444
+gt:brown-suede-boots,1,brown suede boots,20251229_002444
+gt:bucket-hat-crochet,1,bucket hat crochet,20251229_002444
+gt:cable-knit-polo-sweater,1,cable knit polo sweater,20251229_002444
+gt:cable-knit-sweater-and-skirt-set,1,cable knit sweater and skirt set,20251229_002444
+gt:cargo-pants-for-women,1,cargo pants for women,20251229_002444
+gt:cargo-pants-men,1,cargo pants men,20251229_002444
+gt:cargo-pants-mens,1,cargo pants mens,20251229_002444
+gt:casey-black-ballet-flats,1,casey black ballet flats,20251229_002444
+gt:chanel,1,chanel,20251229_002444
+gt:chanel-flats,1,chanel flats,20251229_002444
+gt:cos-bucket-hat,1,cos bucket hat,20251229_002444
+gt:everywhere-belt-bag-lululemon,1,everywhere belt bag lululemon,20251229_002444
+gt:gap-cable-knit-sweater-set,1,gap cable knit sweater set,20251229_002444
+gt:gina-tricot,1,gina tricot,20251229_002444
+gt:gucci-bag,1,gucci bag,20251229_002444
+gt:gucci-belt-bag,1,gucci belt bag,20251229_002444
+gt:hollister-heavyweight-boxy-fit,1,hollister heavyweight boxy fit,20251229_002444
+gt:jeans-bootcut-uomo,1,jeans bootcut uomo,20251229_002444
+gt:loose-fit-cargo-pants-for-men,1,loose fit cargo pants for men,20251229_002444
+gt:lululemon,1,lululemon,20251229_002444
+gt:men-bootcut-jeans,1,men bootcut jeans,20251229_002444
+gt:men-bucket-hat,1,men bucket hat,20251229_002444
+gt:mens-bucket-hat,1,mens bucket hat,20251229_002444
+gt:mens-jeans-bootcut,1,mens jeans bootcut,20251229_002444
+gt:my-birthday-beanie,1,my birthday beanie,20251229_002444
+gt:my-birthday-beanie-baby,1,my birthday beanie baby,20251229_002444
+gt:nike-blazer,1,nike blazer,20251229_002444
+gt:oasis-bucket-hat,1,oasis bucket hat,20251229_002444
+gt:pacsun-jade-low-rise-bootcut-jeans,1,pacsun jade low rise bootcut jeans,20251229_002444
+gt:padded-shoulders,1,padded shoulders,20251229_002444
+gt:parka,1,parka,20251229_002444
+gt:polo,1,polo,20251229_002444
+gt:prana-stretch-zion-cargo-pants,1,prana stretch zion cargo pants,20251229_002444
+gt:pucky-beanie-bubble-up,1,pucky beanie bubble up,20251229_002444
+gt:puma,1,puma,20251229_002444
+gt:puma-ballet-flats,1,puma ballet flats,20251229_002444
+gt:puma-speedcat,1,puma speedcat,20251229_002444
+gt:puma-speedcat-ballet,1,puma speedcat ballet,20251229_002444
+gt:puma-speedcat-ballet-flats,1,puma speedcat ballet flats,20251229_002444
+gt:quince-cashmere-sweater,1,quince cashmere sweater,20251229_002444
+gt:ralph-lauren,1,ralph lauren,20251229_002444
+gt:ralph-lauren-cable-knit-sweater,1,ralph lauren cable knit sweater,20251229_002444
+gt:sports-bra,1,sports bra,20251229_002444
+gt:superdry-everest-hooded-bomber-jacket,1,superdry everest hooded bomber jacket,20251229_002444
+gt:sweatpants,1,sweatpants,20251229_002444
+gt:turtleneck,1,turtleneck,20251229_002444
+gt:ty-beanie,1,ty beanie,20251229_002444
+gt:ty-beanie-birthday-calendar,1,ty beanie birthday calendar,20251229_002444
+gt:vest,1,vest,20251229_002444
+gt:weekday-jeans,1,weekday jeans,20251229_002444
+gt:women-bootcut-jeans,1,women bootcut jeans,20251229_002444
+gt:women-cable-knit-sweater,1,women cable knit sweater,20251229_002444
+gt:wrangler-cargo-pants-for-men,1,wrangler cargo pants for men,20251229_002444
+gt:athleisure,1,athleisure,20251229_182851

@@ -1,0 +1,70 @@
+period_start,value,image_count,trend_score,dimension
+2025-12-23,unknown,200,200.0,style
+2025-12-23,beige,41,41.0,color
+2025-12-23,black,56,56.0,color
+2025-12-23,blue,2,2.0,color
+2025-12-23,brown,18,18.0,color
+2025-12-23,gray,72,72.0,color
+2025-12-23,green,2,2.0,color
+2025-12-23,orange,1,1.0,color
+2025-12-23,pink,2,2.0,color
+2025-12-23,white,6,6.0,color
+2025-12-23,camo,4,4.0,pattern
+2025-12-23,floral,3,3.0,pattern
+2025-12-23,plaid,7,7.0,pattern
+2025-12-23,polka,2,2.0,pattern
+2025-12-23,solid,184,184.0,pattern
+2025-12-23,boots,4,4.0,category
+2025-12-23,coat,10,10.0,category
+2025-12-23,dress,35,35.0,category
+2025-12-23,jacket,17,17.0,category
+2025-12-23,jeans,11,11.0,category
+2025-12-23,pants,20,20.0,category
+2025-12-23,shirt,18,18.0,category
+2025-12-23,skirt,20,20.0,category
+2025-12-23,sneakers,32,32.0,category
+2025-12-23,unknown,33,33.0,category
+2025-12-23,cashmere,1,1.0,fabric
+2025-12-23,denim,6,6.0,fabric
+2025-12-23,leather,7,7.0,fabric
+2025-12-23,linen,2,2.0,fabric
+2025-12-23,satin,1,1.0,fabric
+2025-12-23,suede,1,1.0,fabric
+2025-12-23,unknown,182,182.0,fabric
+2025-12-23,high waist,2,2.0,fit
+2025-12-23,low rise,1,1.0,fit
+2025-12-23,oversized,2,2.0,fit
+2025-12-23,skinny,1,1.0,fit
+2025-12-23,slim fit,5,5.0,fit
+2025-12-23,straight leg,8,8.0,fit
+2025-12-23,tailored,1,1.0,fit
+2025-12-23,unknown,170,170.0,fit
+2025-12-23,wide leg,10,10.0,fit
+2025-12-23,maxi,8,8.0,length
+2025-12-23,midi,17,17.0,length
+2025-12-23,mini,15,15.0,length
+2025-12-23,unknown,160,160.0,length
+2025-12-23,crew neck,2,2.0,neckline
+2025-12-23,halter neck,1,1.0,neckline
+2025-12-23,off shoulder,1,1.0,neckline
+2025-12-23,turtleneck,2,2.0,neckline
+2025-12-23,unknown,193,193.0,neckline
+2025-12-23,v neck,1,1.0,neckline
+2025-12-23,long sleeve,2,2.0,sleeve
+2025-12-23,puff sleeve,1,1.0,sleeve
+2025-12-23,short sleeve,1,1.0,sleeve
+2025-12-23,sleeveless,2,2.0,sleeve
+2025-12-23,unknown,194,194.0,sleeve
+2025-12-23,button down,7,7.0,detail
+2025-12-23,embroidery,1,1.0,detail
+2025-12-23,pleated,10,10.0,detail
+2025-12-23,unknown,182,182.0,detail
+2025-12-23,athleisure,3,3.0,occasion
+2025-12-23,chic,2,2.0,occasion
+2025-12-23,formal,1,1.0,occasion
+2025-12-23,office wear,4,4.0,occasion
+2025-12-23,preppy,2,2.0,occasion
+2025-12-23,streetwear,8,8.0,occasion
+2025-12-23,unknown,177,177.0,occasion
+2025-12-23,vintage,1,1.0,occasion
+2025-12-23,workwear,2,2.0,occasion

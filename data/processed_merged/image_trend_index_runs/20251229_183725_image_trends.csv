@@ -1,0 +1,49 @@
+period_start,value,image_count,trend_score,dimension
+2025-12-23,unknown,80,80.0,style
+2025-12-23,beige,17,17.0,color
+2025-12-23,black,21,21.0,color
+2025-12-23,brown,9,9.0,color
+2025-12-23,gray,28,28.0,color
+2025-12-23,green,2,2.0,color
+2025-12-23,pink,1,1.0,color
+2025-12-23,white,2,2.0,color
+2025-12-23,floral,1,1.0,pattern
+2025-12-23,plaid,5,5.0,pattern
+2025-12-23,solid,74,74.0,pattern
+2025-12-23,coat,3,3.0,category
+2025-12-23,dress,22,22.0,category
+2025-12-23,jacket,7,7.0,category
+2025-12-23,jeans,6,6.0,category
+2025-12-23,pants,6,6.0,category
+2025-12-23,shirt,4,4.0,category
+2025-12-23,skirt,6,6.0,category
+2025-12-23,sneakers,13,13.0,category
+2025-12-23,unknown,13,13.0,category
+2025-12-23,denim,2,2.0,fabric
+2025-12-23,unknown,78,78.0,fabric
+2025-12-23,oversized,1,1.0,fit
+2025-12-23,straight leg,1,1.0,fit
+2025-12-23,tailored,1,1.0,fit
+2025-12-23,unknown,70,70.0,fit
+2025-12-23,wide leg,7,7.0,fit
+2025-12-23,maxi,4,4.0,length
+2025-12-23,midi,7,7.0,length
+2025-12-23,mini,10,10.0,length
+2025-12-23,unknown,59,59.0,length
+2025-12-23,halter neck,1,1.0,neckline
+2025-12-23,turtleneck,1,1.0,neckline
+2025-12-23,unknown,78,78.0,neckline
+2025-12-23,short sleeve,1,1.0,sleeve
+2025-12-23,sleeveless,1,1.0,sleeve
+2025-12-23,unknown,78,78.0,sleeve
+2025-12-23,button down,2,2.0,detail
+2025-12-23,embroidery,1,1.0,detail
+2025-12-23,pleated,8,8.0,detail
+2025-12-23,unknown,69,69.0,detail
+2025-12-23,athleisure,1,1.0,occasion
+2025-12-23,chic,1,1.0,occasion
+2025-12-23,office wear,1,1.0,occasion
+2025-12-23,streetwear,3,3.0,occasion
+2025-12-23,unknown,72,72.0,occasion
+2025-12-23,vintage,1,1.0,occasion
+2025-12-23,workwear,1,1.0,occasion

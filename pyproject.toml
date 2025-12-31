@@ -1,0 +1,53 @@
+[project]
+name = "fashion-trend-predictor"
+version = "0.1.0"
+description = "Global-first fashion trend detection and country-level localization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "tqdm>=4.66",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+  "requests>=2.31",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.5",
+  "black>=24.4",
+  "ipykernel>=6.29",
+]
+nlp = [
+  "spacy>=3.7",
+]
+sources = [
+  "pytrends>=4.9",
+  "feedparser>=6.0",
+  "snscrape>=0.7",
+]
+vision = [
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "open_clip_torch>=2.24",
+  "pillow>=10.3",
+  "opencv-python>=4.9",
+]
+modeling = [
+  "prophet>=1.2",
+  "statsmodels>=0.14",
+  "xgboost>=2.0",
+]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E203"]
+
+[tool.black]
+line-length = 100
