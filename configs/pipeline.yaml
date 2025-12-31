@@ -355,7 +355,7 @@ sources:
       - "https://fashionista.com/.rss/full/"
       - "https://wwd.com/fashion/feed/"
   youtube:
-    api_key: "AIzaSyCxCqPN64r8he6J_ICUAJ1tS3rKAqlJyZw"  # set your YouTube Data API v3 key
+    api_key: ""  # set your YouTube Data API v3 key
     region_code: "US"
     order: "date"
     max_results_per_query: 15
