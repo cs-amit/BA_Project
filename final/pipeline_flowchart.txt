@@ -1,0 +1,42 @@
+FASHION TREND PIPELINE - FLOW CHART
+==================================
+
+[Sources]
+  |-- Text: Reddit + Google Trends
+  |-- Images: Reddit Images + Twitter Images + Flickr
+  v
+[Raw Signals + Images]
+  |
+  +--> Text Pipeline
+  |     - Extract keywords/phrases
+  |     - Fashion filter + semantic filter
+  |     - TF-IDF clustering (dedupe)
+  |     - Score trends (decay + growth + breadth)
+  |     - Stage classification
+  |
+  +--> Image Pipeline
+        - CLIP labels (multi-label)
+        - MMFashion category + attributes
+        - OpenCV dominant color
+        - Build category_attr (attribute + category)
+        - Clean unknowns
+        - Weekly aggregation -> image_trend_index
+        - Save embeddings + index
+  v
+[Trend Indices]
+  |-- Text trend scores (country/global)
+  |-- Image trend index (weekly, multiple dimensions)
+  v
+[Modeling]
+  |-- Forecasting (Prophet / ARIMA)
+  |     - Forecast on category_attr
+  |     - Backtest metrics on category
+  |-- KMeans on CLIP embeddings
+  v
+[Final Outputs]
+  |-- final/image_trends/*
+  |-- final/models/*
+  |-- final/visuals/*
+  |-- final/final_workflow_report.txt
+  |-- final/pipeline_mindmap.txt
+  |-- final/pipeline_flowchart.txt
