@@ -1,12 +1,12 @@
 # Fashion Trend Predictor
 
-A multi-source fashion trend pipeline that combines text + images to score trends, cluster similar signals, and train lightweight models (classification, forecasting, clustering) for decision support.
+A multi-source fashion trend pipeline that combines text + images to score trends, cluster similar signals, and run forecasting + clustering for decision support.
 
 ## What this repo delivers
 - Trend scoring: freshness decay, growth (log-diff), breadth bonus, and stage classification.
 - Trend de-duplication: TF-IDF + cosine similarity clustering to reduce clutter.
 - Image trends: CLIP tags + MMFashion attributes + OpenCV colors aggregated weekly.
-- Models: classification (LogReg/RF/XGBoost), forecasting (Prophet/ARIMA), and KMeans on CLIP embeddings.
+- Models: forecasting (Prophet/ARIMA) with backtest metrics + KMeans on CLIP embeddings.
 
 ## Quick start (evaluator)
 
@@ -51,12 +51,17 @@ Image trends (uses local images + MMFashion + CLIP):
 python -m ftp.cli image-trends --config configs/pipeline.yaml
 ```
 
-Model training (classification + forecasting + KMeans):
+Model training (forecasting + KMeans; classification is disabled by default):
 ```bash
 python -m ftp.cli models --config configs/pipeline.yaml --image-run data/processed/<RUN_ID>_image_trends
 ```
 
 Outputs land in `data/processed/` (runs) and `reports/` (summaries/comparisons).
+
+### Final submission outputs
+The latest finalized artifacts are copied here:
+- `final/image_trends/`
+- `final/models/` (includes `forecast_metrics.csv`)
 
 ## Configuration
 Edit `configs/pipeline.yaml` to adjust sources, thresholds, clustering, and modeling settings.
@@ -64,6 +69,7 @@ Edit `configs/pipeline.yaml` to adjust sources, thresholds, clustering, and mode
 Notes:
 - YouTube source requires an API key in `configs/pipeline.yaml` (sources.youtube.api_key).
 - Network access is required for live scraping (Reddit, Google Trends, Flickr, etc.).
+- CLIP labels are loaded from `data/aux/clip_labels.txt` via `image_trends.clip.labels_path` in `configs/pipeline.yaml`.
 
 ## Repo structure (high level)
 - `src/ftp/`: core pipeline, sources, scoring, clustering, modeling.
