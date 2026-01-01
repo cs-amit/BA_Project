@@ -247,8 +247,10 @@ def forecast_metrics_table(df: pd.DataFrame) -> None:
     if df.empty:
         return
     view = df.copy()
-    cols = ["model", "value", "mae", "rmse", "mape", "smape", "n"]
-    view = view[cols].sort_values(["model", "value"])
+    cols = ["model", "value", "mae", "rmse", "mape", "smape"]
+    view = view[cols]
+    view["model"] = pd.Categorical(view["model"], categories=["prophet", "arima"], ordered=True)
+    view = view.sort_values(["value", "model"])
     for col in ["mae", "rmse", "mape", "smape"]:
         view[col] = view[col].map(lambda v: f"{v:.2f}" if pd.notna(v) else "")
     fig, ax = plt.subplots(figsize=(10, 0.5 * len(view) + 1.5))
@@ -263,6 +265,31 @@ def forecast_metrics_table(df: pd.DataFrame) -> None:
         pass
     ax.set_title("Forecast Backtest Metrics (Holdout)")
     _save(fig, "forecast_metrics_table.png")
+
+
+def forecast_mae_comparison(df: pd.DataFrame) -> None:
+    if df.empty:
+        return
+    view = df.copy()
+    if not {"model", "value", "mae"}.issubset(view.columns):
+        return
+    view = view.dropna(subset=["mae"])
+    if view.empty:
+        return
+    view["model"] = view["model"].str.lower()
+    view = view[view["model"].isin(["prophet", "arima"])]
+    pivot = view.pivot_table(index="value", columns="model", values="mae", aggfunc="mean")
+    if pivot.empty:
+        return
+    pivot = pivot.sort_values(by=pivot.columns.min(), ascending=False)
+    fig, ax = plt.subplots(figsize=(9, 5))
+    pivot.plot(kind="bar", ax=ax, color=["#457b9d", "#e76f51"])
+    ax.set_title("MAE Comparison (Prophet vs ARIMA)")
+    ax.set_xlabel("Category")
+    ax.set_ylabel("MAE")
+    ax.legend(frameon=False, title="Model")
+    ax.tick_params(axis="x", rotation=30)
+    _save(fig, "forecast_mae_comparison.png")
 
 
 def cluster_summary(df: pd.DataFrame) -> None:
@@ -296,6 +323,7 @@ def main() -> None:
         color_pattern_distribution(feat_df)
     if metrics_df is not None:
         forecast_metrics_table(metrics_df)
+        forecast_mae_comparison(metrics_df)
     if cluster_df is not None:
         cluster_summary(cluster_df)
 
