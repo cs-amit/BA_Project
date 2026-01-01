@@ -1,0 +1,59 @@
+PIPELINE ARCHITECTURE - MINDMAP NOTES
+=====================================
+
+Root: Fashion Trend Predictor
+  1) Inputs
+     - Text: Reddit, Google Trends
+     - Images: Reddit Images, Twitter Images, Flickr
+     - Config: configs/pipeline.yaml
+     - Labels: data/aux/clip_labels.txt
+
+  2) Text Pipeline
+     - Ingest sources -> raw signals
+     - Trend ID extraction (keywords/phrases)
+     - Fashion term filtering + semantic filter
+     - Trend clustering (TF-IDF + cosine)
+     - Scoring (growth, decay, breadth bonus)
+     - Stage classification (emerging/rising/peaking)
+     - Outputs:
+       - trend_country_scores.csv
+       - trend_global_scores.csv
+       - trend_id_examples.csv
+
+  3) Image Pipeline
+     - Download images (reddit_images/twitter_images/flickr)
+     - CLIP tagging (multi-label)
+     - MMFashion attributes + category
+     - OpenCV dominant color
+     - Build category_attr (attribute + category)
+     - Clean unknowns
+     - Weekly aggregation:
+       - image_trend_index.csv
+       - image_features.csv
+       - image_embeddings.npy
+       - image_embeddings_index.csv
+
+  4) Modeling & Forecasting
+     - Forecasting:
+       - Prophet/ARIMA on category_attr trend_score
+       - Outputs: category_forecasts_prophet.csv, category_forecasts_arima.csv
+     - Forecast metrics:
+       - Backtest on category (holdout weeks)
+       - Output: forecast_metrics.csv
+     - Clustering:
+       - KMeans on CLIP embeddings
+       - Output: trend_embedding_clusters.csv
+
+  5) Visuals & Reporting
+     - Seaborn/Matplotlib charts in final/visuals/
+     - Trend time series, heatmaps, movers
+     - Forecast plots + metrics table
+     - Cluster sizes
+     - Workflow report: final/final_workflow_report.txt
+
+  6) Final Deliverables
+     - final/image_trends/
+     - final/models/
+     - final/visuals/
+     - final/final_workflow_report.txt
+     - final/pipeline_mindmap.txt
