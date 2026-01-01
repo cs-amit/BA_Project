@@ -162,6 +162,26 @@ def build_image_features(cfg: Dict[str, Any], *, now: datetime) -> Tuple[pd.Data
         raise ImportError("NumPy not available; cannot save clip embeddings.")
     pattern_keywords = cfg.get("pattern_keywords", DEFAULT_PATTERN_KEYWORDS)
     mmfashion_max_images = int(cfg.get("mmfashion_max_images", max_images))
+    clean_unknown_features = bool(cfg.get("clean_unknown_features", True))
+    clean_unknown_fields = cfg.get(
+        "clean_unknown_fields",
+        [
+            "style",
+            "category",
+            "category_attr",
+            "attribute",
+            "pattern",
+            "color",
+            "fabric",
+            "fit",
+            "length",
+            "neckline",
+            "sleeve",
+            "detail",
+            "occasion",
+            "aesthetic",
+        ],
+    )
 
     mm_cfg = cfg.get("mmfashion", {})
     clip_cfg = cfg.get("clip", {})
@@ -293,26 +313,29 @@ def build_image_features(cfg: Dict[str, Any], *, now: datetime) -> Tuple[pd.Data
         else:
             category_attr = f"{attribute} {base_category}"
 
-        rows.append(
-            {
-                "image_path": str(img_path),
-                "timestamp": ts,
-                "source": source_name,
-                "style": cate or "unknown",
-                "attributes": ";".join(attrs),
-                "attribute": attribute,
-                "category_attr": category_attr,
-                "pattern": pattern,
-                "color": color or "unknown",
-                "clip_labels": ";".join(clip_top),
-                "mm_attr_score": attr_score,
-                "mm_cate_score": cate_score,
-                "clip_score": clip_score,
-                "clip_embedding_idx": embed_idx,
-                "signal_score": max(1.0, attr_score, cate_score, clip_score),
-                **grouped,
-            }
-        )
+        row = {
+            "image_path": str(img_path),
+            "timestamp": ts,
+            "source": source_name,
+            "style": cate or "unknown",
+            "attributes": ";".join(attrs),
+            "attribute": attribute,
+            "category_attr": category_attr,
+            "pattern": pattern,
+            "color": color or "unknown",
+            "clip_labels": ";".join(clip_top),
+            "mm_attr_score": attr_score,
+            "mm_cate_score": cate_score,
+            "clip_score": clip_score,
+            "clip_embedding_idx": embed_idx,
+            "signal_score": max(1.0, attr_score, cate_score, clip_score),
+            **grouped,
+        }
+        if clean_unknown_features:
+            for field in clean_unknown_fields:
+                if field in row and str(row[field]).strip().lower() == "unknown":
+                    row[field] = ""
+        rows.append(row)
 
     return pd.DataFrame(rows), embeddings
 
@@ -322,6 +345,7 @@ def build_trend_index(
     *,
     week_freq: str = "W-MON",
     dimensions: Optional[List[str]] = None,
+    drop_unknown_dimensions: Optional[List[str]] = None,
 ) -> pd.DataFrame:
     if df.empty:
         return df
@@ -329,12 +353,15 @@ def build_trend_index(
     df = df.assign(period_start=ts.dt.to_period(week_freq).dt.start_time)
     records = []
     dims = dimensions or ["style", "color", "pattern"]
+    drop_set = {d for d in (drop_unknown_dimensions or [])}
     for dim in dims:
         if dim not in df.columns:
             continue
         sub = df
-        if dim == "category_attr":
-            sub = df[df[dim] != "unknown"]
+        if dim in drop_set:
+            sub = sub[sub[dim].notna() & (sub[dim] != "unknown") & (sub[dim] != "")]
+        elif dim == "category_attr":
+            sub = sub[sub[dim] != "unknown"]
         grp = sub.groupby(["period_start", dim], dropna=False).agg(
             image_count=("image_path", "count"),
             trend_score=("signal_score", "sum"),
@@ -357,6 +384,7 @@ def run_image_trend_index(cfg: Dict[str, Any], *, now: datetime) -> Path:
         features,
         week_freq=img_cfg.get("week_freq", "W-MON"),
         dimensions=img_cfg.get("trend_dimensions"),
+        drop_unknown_dimensions=img_cfg.get("drop_unknown_dimensions"),
     )
 
     features.to_csv(out_dir / "image_features.csv", index=False)

@@ -113,8 +113,12 @@ modeling:
   series_dimension: "category_attr"
   classification_dimension: "category"
   forecast_dimension: "category_attr"
+  forecast_metric_dimension: "category"
   cluster_trend_key: "category"
   random_state: 42
+  enable_classification: false
+  enable_forecast: true
+  forecast_holdout_weeks: 2
 
 outputs:
   trend_example_max: 3
@@ -402,13 +406,13 @@ sources:
       - "techwearclothing"
       - "vintagefashion"
       - "ethicalfashion"
-    limit_per_subreddit: 120
-    max_pages: 4
+    limit_per_subreddit: 200
+    max_pages: 5
     sort: "new"
-    time_filter: "month"
+    time_filter: "year"
     include_nsfw: false
     download_dir: "data/aux/reddit_images"
-    max_images: 800
+    max_images: 400
     image_timeout: 20
     platform: "reddit_images"
     country: "US"
@@ -431,7 +435,7 @@ sources:
     tagmode: "all"
     lang: "en-us"
     download_dir: "data/aux/flickr_images"
-    max_images: 350
+    max_images: 400
     image_timeout: 20
     platform: "flickr_public"
     country: "US"
@@ -518,14 +522,14 @@ sources:
       - "fashion week street style"
     max_tweets_per_account: 60
     max_tweets_per_query: 60
-    since_days: 60
+    since_days: 180
     lang: "en"
     include_retweets: false
     include_replies: false
     use_snscrape: false
     use_nitter: true
     download_dir: "data/aux/twitter_images"
-    max_images: 600
+    max_images: 400
     image_timeout: 20
     platform: "twitter_images"
     country: "US"
@@ -548,15 +552,36 @@ image_trends:
     - "**/*.jpg"
     - "**/*.jpeg"
     - "**/*.png"
-  max_images: 120
-  mmfashion_max_images: 80
+  max_images: 400
+  mmfashion_max_images: 200
   source_name: "mixed_social_images"
   week_freq: "W-MON"
   use_mmfashion: true
   use_clip: true
   use_opencv: true
+  clip:
+    labels_path: "data/aux/clip_labels.txt"
+    clip_model: "ViT-B-32"
+    clip_pretrained: "openai"
+    clip_top_k: 4
   save_clip_embeddings: true
   color_k: 3
+  clean_unknown_features: true
+  drop_unknown_dimensions:
+    - "style"
+    - "category"
+    - "category_attr"
+    - "pattern"
+    - "color"
+    - "fabric"
+    - "fit"
+    - "length"
+    - "neckline"
+    - "sleeve"
+    - "detail"
+    - "occasion"
+    - "aesthetic"
+    - "attribute"
   trend_dimensions:
     - "style"
     - "color"
@@ -600,6 +625,15 @@ image_trends:
       - "cashmere"
       - "corduroy"
       - "chiffon"
+      - "tweed"
+      - "boucle"
+      - "nylon"
+      - "polyester"
+      - "mesh"
+      - "fleece"
+      - "sherpa"
+      - "velvet"
+      - "canvas"
     fit:
       - "oversized"
       - "slim fit"
@@ -612,6 +646,11 @@ image_trends:
       - "skinny"
       - "bootcut"
       - "flare"
+      - "boxy"
+      - "relaxed"
+      - "baggy"
+      - "slouchy"
+      - "fitted"
     length:
       - "mini"
       - "midi"
@@ -623,11 +662,16 @@ image_trends:
       - "square neck"
       - "halter neck"
       - "off shoulder"
+      - "boat neck"
     sleeve:
       - "sleeveless"
       - "short sleeve"
       - "long sleeve"
       - "puff sleeve"
+      - "raglan sleeve"
+      - "bell sleeve"
+      - "cap sleeve"
+      - "drop shoulder"
     detail:
       - "pleated"
       - "ruffle"
@@ -636,6 +680,18 @@ image_trends:
       - "button down"
       - "zipper"
       - "quilted"
+      - "cargo"
+      - "utility"
+      - "cutout"
+      - "distressed"
+      - "frayed"
+      - "ripped"
+      - "sheer"
+      - "mesh"
+      - "crochet"
+      - "sequins"
+      - "tweed"
+      - "boucle"
     occasion:
       - "streetwear"
       - "casual"
@@ -658,6 +714,13 @@ image_trends:
       - "y2k"
       - "techwear"
       - "grunge"
+      - "coquette"
+      - "balletcore"
+      - "gorpcore"
+      - "cottagecore"
+      - "goth"
+      - "punk"
+      - "normcore"
   pattern_keywords:
     - "striped"
     - "stripe"
@@ -676,3 +739,7 @@ image_trends:
     - "paisley"
     - "print"
     - "printed"
+    - "houndstooth"
+    - "herringbone"
+    - "argyle"
+    - "graphic"

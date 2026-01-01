@@ -38,8 +38,12 @@ class ModelingConfig:
     series_dimension: str = "style"
     classification_dimension: str = "category"
     forecast_dimension: str = "category_attr"
+    forecast_metric_dimension: Optional[str] = None
     cluster_trend_key: str = "style"
     random_state: int = 42
+    enable_classification: bool = True
+    enable_forecast: bool = True
+    forecast_holdout_weeks: int = 2
 
 
 def _ensure_datetime(series: pd.Series) -> pd.Series:
@@ -236,19 +240,41 @@ def train_classifiers(
     pd.DataFrame(pred_rows).to_csv(out_dir / "classification_predictions.csv", index=False)
 
 
+def _forecast_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, Optional[float]]:
+    if y_true.size == 0:
+        return {"mae": None, "rmse": None, "mape": None, "smape": None}
+    err = y_true - y_pred
+    mae = float(np.mean(np.abs(err)))
+    rmse = float(np.sqrt(np.mean(err**2)))
+    mask = y_true != 0
+    if np.any(mask):
+        mape = float(np.mean(np.abs(err[mask] / y_true[mask])) * 100.0)
+    else:
+        mape = None
+    denom = (np.abs(y_true) + np.abs(y_pred)) / 2.0
+    smape = float(np.mean(np.where(denom == 0, 0.0, np.abs(err) / denom)) * 100.0)
+    return {"mae": mae, "rmse": rmse, "mape": mape, "smape": smape}
+
+
 def forecast_categories(
     series_df: pd.DataFrame,
     *,
     out_dir: Path,
     cfg: ModelingConfig,
+    metric_series_df: Optional[pd.DataFrame] = None,
+    metric_dimension: Optional[str] = None,
 ) -> None:
     if series_df.empty:
         return
     series_df = series_df.copy()
     series_df = series_df.sort_values(["value", "period_start"])
+    metrics_df = metric_series_df.copy() if metric_series_df is not None else series_df
+    metrics_df = metrics_df.sort_values(["value", "period_start"])
     prophet_rows: List[Dict[str, object]] = []
     arima_rows: List[Dict[str, object]] = []
+    metric_rows: List[Dict[str, object]] = []
     errors: List[str] = []
+    holdout = max(0, int(cfg.forecast_holdout_weeks))
 
     for value, group in series_df.groupby("value"):
         group = group.dropna(subset=["period_start", "trend_score"])
@@ -295,10 +321,61 @@ def forecast_categories(
                 errors.append(f"arima:{value}:{exc}")
                 continue
 
+    if holdout > 0:
+        for value, metric_group in metrics_df.groupby("value"):
+            metric_group = metric_group.dropna(subset=["period_start", "trend_score"]).sort_values("period_start")
+            if len(metric_group) <= holdout + 1:
+                continue
+            metric_ds = metric_group["period_start"].dt.tz_convert(None)
+            metric_y = metric_group["trend_score"].astype(float)
+            train_y = metric_y.iloc[:-holdout]
+            train_ds = metric_ds.iloc[:-holdout]
+            test_y = metric_y.iloc[-holdout:]
+            if Prophet is not None:
+                try:
+                    model = Prophet()
+                    train_data = pd.DataFrame({"ds": train_ds, "y": train_y})
+                    model.fit(train_data)
+                    future = model.make_future_dataframe(periods=holdout, freq="W-MON")
+                    forecast = model.predict(future).tail(holdout)
+                    preds = forecast["yhat"].astype(float).to_numpy()
+                    metrics = _forecast_metrics(test_y.to_numpy(), preds)
+                    metric_rows.append(
+                        {
+                            "model": "prophet",
+                            "value": value,
+                            "dimension": metric_dimension,
+                            "horizon_weeks": holdout,
+                            "n": int(len(test_y)),
+                            **metrics,
+                        }
+                    )
+                except Exception as exc:
+                    errors.append(f"prophet_backtest:{value}:{exc}")
+            if ARIMA is not None and len(train_y) >= 3:
+                try:
+                    model = ARIMA(train_y.values, order=(1, 1, 1)).fit()
+                    preds = model.forecast(steps=holdout).astype(float)
+                    metrics = _forecast_metrics(test_y.to_numpy(), preds)
+                    metric_rows.append(
+                        {
+                            "model": "arima",
+                            "value": value,
+                            "dimension": metric_dimension,
+                            "horizon_weeks": holdout,
+                            "n": int(len(test_y)),
+                            **metrics,
+                        }
+                    )
+                except Exception as exc:
+                    errors.append(f"arima_backtest:{value}:{exc}")
+
     if prophet_rows:
         pd.DataFrame(prophet_rows).to_csv(out_dir / "category_forecasts_prophet.csv", index=False)
     if arima_rows:
         pd.DataFrame(arima_rows).to_csv(out_dir / "category_forecasts_arima.csv", index=False)
+    if metric_rows:
+        pd.DataFrame(metric_rows).to_csv(out_dir / "forecast_metrics.csv", index=False)
     if errors:
         (out_dir / "forecast_errors.txt").write_text("\n".join(errors), encoding="utf-8")
 
@@ -380,20 +457,36 @@ def run_models(
         image_index_path = image_run / "image_trend_index.csv"
         if image_index_path.exists():
             image_index = pd.read_csv(image_index_path)
-            classification_dimension = _select_dimension(
-                image_index,
-                model_cfg.classification_dimension or model_cfg.series_dimension,
-            )
             forecast_dimension = _select_dimension(
                 image_index,
                 model_cfg.forecast_dimension or model_cfg.series_dimension,
             )
-            series_dimension = classification_dimension
-            classification_series = build_category_timeseries(image_index, dimension=classification_dimension)
+            metric_dimension = _select_dimension(
+                image_index,
+                model_cfg.forecast_metric_dimension
+                or model_cfg.forecast_dimension
+                or model_cfg.series_dimension,
+            )
+            series_dimension = forecast_dimension
             forecast_series = build_category_timeseries(image_index, dimension=forecast_dimension)
-            dataset = build_classification_dataset(classification_series, label_quantile=model_cfg.label_quantile)
-            train_classifiers(dataset, out_dir=out_dir, cfg=model_cfg)
-            forecast_categories(forecast_series, out_dir=out_dir, cfg=model_cfg)
+            metric_series = build_category_timeseries(image_index, dimension=metric_dimension)
+            if model_cfg.enable_classification:
+                classification_dimension = _select_dimension(
+                    image_index,
+                    model_cfg.classification_dimension or model_cfg.series_dimension,
+                )
+                classification_series = build_category_timeseries(image_index, dimension=classification_dimension)
+                dataset = build_classification_dataset(classification_series, label_quantile=model_cfg.label_quantile)
+                train_classifiers(dataset, out_dir=out_dir, cfg=model_cfg)
+                series_dimension = classification_dimension
+            if model_cfg.enable_forecast:
+                forecast_categories(
+                    forecast_series,
+                    out_dir=out_dir,
+                    cfg=model_cfg,
+                    metric_series_df=metric_series,
+                    metric_dimension=metric_dimension,
+                )
         cluster_trend_embeddings(image_run, out_dir=out_dir, cfg=model_cfg)
 
     meta = {
@@ -402,6 +495,9 @@ def run_models(
         "series_dimension": series_dimension if image_run is not None else None,
         "classification_dimension": classification_dimension if image_run is not None else None,
         "forecast_dimension": forecast_dimension if image_run is not None else None,
+        "forecast_metric_dimension": metric_dimension if image_run is not None else None,
+        "classification_enabled": bool(model_cfg.enable_classification),
+        "forecast_enabled": bool(model_cfg.enable_forecast),
         "generated_at_utc": now.isoformat(),
     }
     (out_dir / "modeling_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
