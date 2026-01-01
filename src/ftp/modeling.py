@@ -36,6 +36,8 @@ class ModelingConfig:
     horizon_weeks: int = 4
     kmeans_k: int = 8
     series_dimension: str = "style"
+    classification_dimension: str = "category"
+    forecast_dimension: str = "category_attr"
     cluster_trend_key: str = "style"
     random_state: int = 42
 
@@ -363,6 +365,8 @@ def run_models(
         out_dir = Path("data/processed") / f"{run_id}_models"
     out_dir.mkdir(parents=True, exist_ok=True)
     series_dimension: Optional[str] = None
+    classification_dimension: Optional[str] = None
+    forecast_dimension: Optional[str] = None
 
     model_cfg = ModelingConfig()
     modeling_cfg = cfg.get("modeling", {}) if isinstance(cfg.get("modeling"), dict) else {}
@@ -376,17 +380,28 @@ def run_models(
         image_index_path = image_run / "image_trend_index.csv"
         if image_index_path.exists():
             image_index = pd.read_csv(image_index_path)
-            series_dimension = _select_dimension(image_index, model_cfg.series_dimension)
-            series = build_category_timeseries(image_index, dimension=series_dimension)
-            dataset = build_classification_dataset(series, label_quantile=model_cfg.label_quantile)
+            classification_dimension = _select_dimension(
+                image_index,
+                model_cfg.classification_dimension or model_cfg.series_dimension,
+            )
+            forecast_dimension = _select_dimension(
+                image_index,
+                model_cfg.forecast_dimension or model_cfg.series_dimension,
+            )
+            series_dimension = classification_dimension
+            classification_series = build_category_timeseries(image_index, dimension=classification_dimension)
+            forecast_series = build_category_timeseries(image_index, dimension=forecast_dimension)
+            dataset = build_classification_dataset(classification_series, label_quantile=model_cfg.label_quantile)
             train_classifiers(dataset, out_dir=out_dir, cfg=model_cfg)
-            forecast_categories(series, out_dir=out_dir, cfg=model_cfg)
+            forecast_categories(forecast_series, out_dir=out_dir, cfg=model_cfg)
         cluster_trend_embeddings(image_run, out_dir=out_dir, cfg=model_cfg)
 
     meta = {
         "run_id": out_dir.name,
         "image_run": str(image_run) if image_run is not None else None,
         "series_dimension": series_dimension if image_run is not None else None,
+        "classification_dimension": classification_dimension if image_run is not None else None,
+        "forecast_dimension": forecast_dimension if image_run is not None else None,
         "generated_at_utc": now.isoformat(),
     }
     (out_dir / "modeling_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

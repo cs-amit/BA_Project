@@ -1,0 +1,8 @@
+{
+  "run_id": "20260101_045815_models",
+  "image_run": "data\\processed\\20251231_222214_image_trends",
+  "series_dimension": "category",
+  "classification_dimension": "category",
+  "forecast_dimension": "category_attr",
+  "generated_at_utc": "2026-01-01T04:58:15.696324+00:00"
+}

@@ -1,0 +1,11 @@
+trend_key,cluster_id,cluster_size
+coat,4,1
+dress,2,2
+jacket,5,1
+jeans,0,1
+pants,6,1
+shirt,7,1
+shoe,1,2
+skirt,2,2
+sneakers,1,2
+unknown,3,1

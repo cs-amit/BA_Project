@@ -1,0 +1,4 @@
+model,accuracy,f1,roc_auc
+logreg,0.8,0.5,0.8095238095238095
+random_forest,0.7,0.0,1.0
+xgboost,0.7,0.0,0.5

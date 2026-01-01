@@ -111,6 +111,8 @@ modeling:
   horizon_weeks: 4
   kmeans_k: 8
   series_dimension: "category_attr"
+  classification_dimension: "category"
+  forecast_dimension: "category_attr"
   cluster_trend_key: "category"
   random_state: 42
 
