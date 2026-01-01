@@ -74,6 +74,9 @@ def trend_index_timeseries(df: pd.DataFrame) -> None:
     if sub.empty:
         return
     sub["period_start"] = pd.to_datetime(sub["period_start"], errors="coerce")
+    weeks = sorted(sub["period_start"].dropna().unique().tolist())
+    if len(weeks) > 6:
+        sub = sub[sub["period_start"].isin(weeks[-6:])]
     latest = sub["period_start"].max()
     top = (
         sub[sub["period_start"] == latest]
