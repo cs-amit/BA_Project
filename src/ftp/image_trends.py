@@ -111,6 +111,36 @@ def _match_group(tags: List[str], group_terms: List[str]) -> str:
     return "unknown"
 
 
+def _select_attribute(
+    grouped: Dict[str, str],
+    tags: List[str],
+    base_category: str,
+    category_terms: List[str],
+    *,
+    priority: Optional[List[str]] = None,
+) -> str:
+    base_norm = base_category.lower().strip() if base_category else ""
+    category_set = {t.lower().strip() for t in category_terms if t}
+    for key in priority or []:
+        val = grouped.get(key)
+        if val and val != "unknown":
+            val_norm = val.lower().strip()
+            if val_norm == base_norm:
+                continue
+            if base_norm and (base_norm in val_norm or val_norm in base_norm):
+                continue
+            return val
+    for tag in tags:
+        t = str(tag).strip()
+        t_norm = t.lower()
+        if not t or t_norm == base_norm or t_norm in category_set:
+            continue
+        if base_norm and (base_norm in t_norm or t_norm in base_norm):
+            continue
+        return t
+    return "unknown"
+
+
 def build_image_features(cfg: Dict[str, Any], *, now: datetime) -> Tuple[pd.DataFrame, List[Any]]:
     root_cfg = cfg.get("root_dir", "data/aux/reddit_images")
     if isinstance(root_cfg, (list, tuple)):
@@ -243,6 +273,25 @@ def build_image_features(cfg: Dict[str, Any], *, now: datetime) -> Tuple[pd.Data
                 if not isinstance(terms, list):
                     continue
                 grouped[group_name] = _match_group(tags, [str(t) for t in terms])
+        category_terms = [str(t) for t in label_groups.get("category", [])] if label_groups else []
+        base_category = grouped.get("category") or "unknown"
+        if base_category == "unknown" and cate and cate != "unknown":
+            base_category = cate
+        if base_category == "unknown" and clip_top:
+            for label in clip_top:
+                if label.lower() in {t.lower() for t in category_terms}:
+                    base_category = label
+                    break
+        if base_category == "unknown" and clip_top:
+            base_category = clip_top[0]
+        attr_priority = ["fit", "fabric", "detail", "length", "neckline", "sleeve", "occasion", "aesthetic", "pattern"]
+        attribute = _select_attribute(grouped, tags, base_category, category_terms, priority=attr_priority)
+        if attribute == "unknown":
+            category_attr = "unknown"
+        elif base_category == "unknown":
+            category_attr = attribute
+        else:
+            category_attr = f"{attribute} {base_category}"
 
         rows.append(
             {
@@ -251,6 +300,8 @@ def build_image_features(cfg: Dict[str, Any], *, now: datetime) -> Tuple[pd.Data
                 "source": source_name,
                 "style": cate or "unknown",
                 "attributes": ";".join(attrs),
+                "attribute": attribute,
+                "category_attr": category_attr,
                 "pattern": pattern,
                 "color": color or "unknown",
                 "clip_labels": ";".join(clip_top),
@@ -281,7 +332,10 @@ def build_trend_index(
     for dim in dims:
         if dim not in df.columns:
             continue
-        grp = df.groupby(["period_start", dim], dropna=False).agg(
+        sub = df
+        if dim == "category_attr":
+            sub = df[df[dim] != "unknown"]
+        grp = sub.groupby(["period_start", dim], dropna=False).agg(
             image_count=("image_path", "count"),
             trend_score=("signal_score", "sum"),
         ).reset_index()
@@ -310,7 +364,16 @@ def run_image_trend_index(cfg: Dict[str, Any], *, now: datetime) -> Path:
     if embeddings and np is not None:
         emb_array = np.stack(embeddings)
         np.save(out_dir / "image_embeddings.npy", emb_array)
-        emb_index_cols = ["clip_embedding_idx", "image_path", "style", "category", "color", "pattern", "timestamp"]
+        emb_index_cols = [
+            "clip_embedding_idx",
+            "image_path",
+            "style",
+            "category",
+            "category_attr",
+            "color",
+            "pattern",
+            "timestamp",
+        ]
         emb_index = features[[c for c in emb_index_cols if c in features.columns]].copy()
         if "clip_embedding_idx" in emb_index.columns:
             emb_index = emb_index.dropna(subset=["clip_embedding_idx"])

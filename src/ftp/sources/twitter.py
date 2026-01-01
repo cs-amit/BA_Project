@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,6 +77,14 @@ NITTER_INSTANCES = [
     "https://nitter.1d4.us",
     "https://nitter.cz",
 ]
+
+
+def _apply_file_timestamp(path: Path, ts: datetime) -> None:
+    try:
+        epoch = ts.timestamp()
+        os.utime(path, (epoch, epoch))
+    except Exception:
+        return
 
 
 def _ensure_snscrape() -> None:
@@ -439,6 +448,7 @@ def scrape_twitter_image_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Da
             img_path = _download_image(session, url, out_dir=download_dir, timeout=image_timeout)
             if img_path is None:
                 continue
+            _apply_file_timestamp(img_path, ts)
             img_feat = _encode_image(model, preprocess, img_path)
             if img_feat is None:
                 continue
@@ -510,6 +520,7 @@ def scrape_twitter_image_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Da
                     img_path = _download_image(session, url, out_dir=download_dir, timeout=image_timeout)
                     if img_path is None:
                         continue
+                    _apply_file_timestamp(img_path, _parse_nitter_datetime(entry))
                     img_feat = _encode_image(model, preprocess, img_path)
                     if img_feat is None:
                         continue
@@ -549,6 +560,7 @@ def scrape_twitter_image_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Da
                     img_path = _download_image(session, url, out_dir=download_dir, timeout=image_timeout)
                     if img_path is None:
                         continue
+                    _apply_file_timestamp(img_path, _parse_nitter_datetime(entry))
                     img_feat = _encode_image(model, preprocess, img_path)
                     if img_feat is None:
                         continue

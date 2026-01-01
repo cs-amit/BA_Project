@@ -110,6 +110,7 @@ modeling:
   min_points: 2
   horizon_weeks: 4
   kmeans_k: 8
+  series_dimension: "category_attr"
   cluster_trend_key: "category"
   random_state: 42
 
@@ -195,10 +196,10 @@ sources:
       - "streetwearcirclejerk"
       - "vintagefashion"
       - "ethicalfashion"
-    limit_per_subreddit: 120
-    max_pages: 2
+    limit_per_subreddit: 150
+    max_pages: 4
     sort: "new"
-    time_filter: "week"
+    time_filter: "month"
     include_nsfw: false
     trend_id_mode: "keywords"
     keyword_min_len: 4
@@ -399,13 +400,13 @@ sources:
       - "techwearclothing"
       - "vintagefashion"
       - "ethicalfashion"
-    limit_per_subreddit: 80
-    max_pages: 3
+    limit_per_subreddit: 120
+    max_pages: 4
     sort: "new"
-    time_filter: "week"
+    time_filter: "month"
     include_nsfw: false
     download_dir: "data/aux/reddit_images"
-    max_images: 350
+    max_images: 800
     image_timeout: 20
     platform: "reddit_images"
     country: "US"
@@ -477,7 +478,7 @@ sources:
       - "athleisure"
     max_tweets_per_account: 50
     max_tweets_per_query: 50
-    since_days: 30
+    since_days: 60
     lang: "en"
     include_retweets: false
     include_replies: false
@@ -515,14 +516,14 @@ sources:
       - "fashion week street style"
     max_tweets_per_account: 60
     max_tweets_per_query: 60
-    since_days: 30
+    since_days: 60
     lang: "en"
     include_retweets: false
     include_replies: false
     use_snscrape: false
     use_nitter: true
     download_dir: "data/aux/twitter_images"
-    max_images: 400
+    max_images: 600
     image_timeout: 20
     platform: "twitter_images"
     country: "US"
@@ -545,8 +546,8 @@ image_trends:
     - "**/*.jpg"
     - "**/*.jpeg"
     - "**/*.png"
-  max_images: 60
-  mmfashion_max_images: 50
+  max_images: 120
+  mmfashion_max_images: 80
   source_name: "mixed_social_images"
   week_freq: "W-MON"
   use_mmfashion: true
@@ -559,6 +560,7 @@ image_trends:
     - "color"
     - "pattern"
     - "category"
+    - "category_attr"
     - "fabric"
     - "fit"
     - "length"
@@ -578,6 +580,8 @@ image_trends:
       - "shorts"
       - "jacket"
       - "coat"
+      - "shoe"
+      - "shoes"
       - "sneakers"
       - "boots"
     fabric:
@@ -645,6 +649,13 @@ image_trends:
       - "chic"
       - "sporty"
       - "classic"
+    aesthetic:
+      - "korean"
+      - "old money"
+      - "quiet luxury"
+      - "y2k"
+      - "techwear"
+      - "grunge"
   pattern_keywords:
     - "striped"
     - "stripe"

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -41,6 +42,14 @@ def _download_image(session: requests.Session, url: str, out_dir: Path, timeout:
         return path
     except Exception:
         return None
+
+
+def _apply_file_timestamp(path: Path, ts: datetime) -> None:
+    try:
+        epoch = ts.timestamp()
+        os.utime(path, (epoch, epoch))
+    except Exception:
+        return
 
 
 def scrape_flickr_public_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.DataFrame:
@@ -101,9 +110,12 @@ def scrape_flickr_public_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Da
         img_url = media.get("m")
         if not img_url:
             continue
+        published = item.get("published")
+        ts = datetime.fromisoformat(published.replace("Z", "+00:00")) if published else now
         img_path = _download_image(session, img_url, out_dir=download_dir, timeout=image_timeout)
         if img_path is None:
             continue
+        _apply_file_timestamp(img_path, ts)
         img_feat = _encode_image(model, preprocess, img_path)
         if img_feat is None:
             continue
@@ -112,8 +124,6 @@ def scrape_flickr_public_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Da
         top_labels = [labels[i] for i in topk.indices.tolist()]
         top_score = float(topk.values[0].item()) if len(topk.values) > 0 else 0.0
         title = str(item.get("title") or "").strip()
-        published = item.get("published")
-        ts = datetime.fromisoformat(published.replace("Z", "+00:00")) if published else now
         trend_label = top_labels[0] if top_labels else "unknown"
         rows.append(
             {

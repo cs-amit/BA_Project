@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -24,6 +25,14 @@ from ftp.sources.image_folder import (
 
 DEFAULT_USER_AGENT = "fashion-trend-predictor/0.1 (by u/your-username)"
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def _apply_file_timestamp(path: Path, ts: datetime) -> None:
+    try:
+        epoch = ts.timestamp()
+        os.utime(path, (epoch, epoch))
+    except Exception:
+        return
 
 
 def _extract_image_url(post: Dict[str, Any]) -> Optional[str]:
@@ -145,9 +154,12 @@ def scrape_reddit_image_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Dat
                 if not img_url or img_url in seen_urls:
                     continue
                 seen_urls.add(img_url)
+                created = p.get("created_utc")
+                ts = datetime.fromtimestamp(created, tz=timezone.utc) if created else now
                 img_path = _download_image(session, img_url, out_dir=download_dir, timeout=image_timeout)
                 if img_path is None:
                     continue
+                _apply_file_timestamp(img_path, ts)
                 img_feat = _encode_image(model, preprocess, img_path)
                 if img_feat is None:
                     continue
@@ -156,8 +168,6 @@ def scrape_reddit_image_signals(cfg: Dict[str, Any], *, now: datetime) -> pd.Dat
                 top_labels = [labels[i] for i in topk.indices.tolist()]
                 top_score = float(topk.values[0].item()) if len(topk.values) > 0 else 0.0
                 title = str(p.get("title") or "").strip()
-                created = p.get("created_utc")
-                ts = datetime.fromtimestamp(created, tz=timezone.utc) if created else now
                 engagement = float(p.get("score", 0)) + 0.2 * float(p.get("num_comments", 0))
                 trend_label = top_labels[0] if top_labels else "unknown"
                 rows.append(

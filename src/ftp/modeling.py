@@ -35,7 +35,8 @@ class ModelingConfig:
     min_points: int = 2
     horizon_weeks: int = 4
     kmeans_k: int = 8
-    cluster_trend_key: str = "category"
+    series_dimension: str = "style"
+    cluster_trend_key: str = "style"
     random_state: int = 42
 
 
@@ -53,6 +54,31 @@ def build_category_timeseries(image_trend_index: pd.DataFrame, *, dimension: str
     df["period_start"] = _ensure_datetime(df["period_start"])
     df = df.sort_values(["value", "period_start"])
     return df[["period_start", "value", "trend_score", "image_count"]]
+
+
+def _dimension_stats(df: pd.DataFrame, dimension: str) -> Tuple[int, int]:
+    subset = df[df["dimension"] == dimension]
+    if subset.empty:
+        return 0, 0
+    return subset["value"].nunique(), subset["period_start"].nunique()
+
+
+def _select_dimension(image_trend_index: pd.DataFrame, preferred: str) -> str:
+    if image_trend_index.empty or "dimension" not in image_trend_index.columns:
+        return preferred
+    dims = [str(d) for d in image_trend_index["dimension"].dropna().unique().tolist()]
+    candidates = [preferred] + [
+        d for d in ("category_attr", "category", "style", "pattern", "color") if d != preferred
+    ]
+    for dim in candidates:
+        if dim not in dims:
+            continue
+        values, periods = _dimension_stats(image_trend_index, dim)
+        if values >= 2 and periods >= 2:
+            return dim
+    if preferred in dims:
+        return preferred
+    return dims[0] if dims else preferred
 
 
 def _add_lag_features(df: pd.DataFrame) -> pd.DataFrame:
@@ -336,6 +362,7 @@ def run_models(
     if out_dir is None:
         out_dir = Path("data/processed") / f"{run_id}_models"
     out_dir.mkdir(parents=True, exist_ok=True)
+    series_dimension: Optional[str] = None
 
     model_cfg = ModelingConfig()
     modeling_cfg = cfg.get("modeling", {}) if isinstance(cfg.get("modeling"), dict) else {}
@@ -349,7 +376,8 @@ def run_models(
         image_index_path = image_run / "image_trend_index.csv"
         if image_index_path.exists():
             image_index = pd.read_csv(image_index_path)
-            series = build_category_timeseries(image_index, dimension="category")
+            series_dimension = _select_dimension(image_index, model_cfg.series_dimension)
+            series = build_category_timeseries(image_index, dimension=series_dimension)
             dataset = build_classification_dataset(series, label_quantile=model_cfg.label_quantile)
             train_classifiers(dataset, out_dir=out_dir, cfg=model_cfg)
             forecast_categories(series, out_dir=out_dir, cfg=model_cfg)
@@ -358,6 +386,7 @@ def run_models(
     meta = {
         "run_id": out_dir.name,
         "image_run": str(image_run) if image_run is not None else None,
+        "series_dimension": series_dimension if image_run is not None else None,
         "generated_at_utc": now.isoformat(),
     }
     (out_dir / "modeling_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
