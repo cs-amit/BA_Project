@@ -69,7 +69,7 @@ Edit `configs/pipeline.yaml` to adjust sources, thresholds, clustering, and mode
 Notes:
 - YouTube source requires an API key in `configs/pipeline.yaml` (sources.youtube.api_key).
 - Network access is required for live scraping (Reddit, Google Trends, Flickr, etc.).
-- CLIP labels are loaded from `data/aux/clip_labels.txt` via `image_trends.clip.labels_path` in `configs/pipeline.yaml`.
+- CLIP labels are loaded from `configs/clip_labels.txt` via `image_trends.clip.labels_path` in `configs/pipeline.yaml`.
 
 ## Repo structure (high level)
 - `src/ftp/`: core pipeline, sources, scoring, clustering, modeling.

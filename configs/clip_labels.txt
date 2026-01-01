@@ -1,0 +1,205 @@
+﻿dress
+mini dress
+midi dress
+maxi dress
+slip dress
+wrap dress
+shirt dress
+bodycon dress
+sundress
+cocktail dress
+evening gown
+jumpsuit
+romper
+blouse
+button down shirt
+shirt
+t-shirt
+crop top
+tank top
+camisole
+sweater
+cardigan
+hoodie
+sweatshirt
+blazer
+jacket
+leather jacket
+bomber jacket
+puffer jacket
+trench coat
+coat
+parka
+vest
+skirt
+mini skirt
+midi skirt
+maxi skirt
+pleated skirt
+pencil skirt
+denim skirt
+pants
+trousers
+jeans
+straight leg jeans
+skinny jeans
+wide leg jeans
+cargo pants
+shorts
+leggings
+sports bra
+athleisure
+suit
+sneakers
+running shoes
+boots
+ankle boots
+loafers
+heels
+pumps
+sandals
+flats
+handbag
+tote bag
+backpack
+belt
+hat
+beanie
+scarf
+sunglasses
+watch
+linen
+cotton
+denim
+leather
+faux leather
+suede
+wool
+silk
+satin
+chiffon
+knit
+cashmere
+corduroy
+ribbed
+shearling
+quilted
+padded
+striped
+plaid
+gingham
+polka dot
+floral
+paisley
+animal print
+leopard print
+zebra print
+camo
+camouflage
+solid color
+monochrome
+color block
+oversized
+slim fit
+tailored
+cropped
+high waist
+low rise
+pleated
+ruffle
+lace
+embroidery
+button down
+zipper
+v neck
+crew neck
+turtleneck
+square neck
+halter neck
+off shoulder
+sleeveless
+short sleeve
+long sleeve
+puff sleeve
+streetwear
+casual
+formal
+party
+office wear
+workwear
+athleisure
+boho
+preppy
+vintage
+minimal
+chic
+sporty
+classic
+beige
+black
+white
+gray
+red
+blue
+green
+yellow
+orange
+pink
+purple
+brown
+bootcut jeans
+flare jeans
+wide leg pants
+cargo skirt
+denim shorts
+polo shirt
+crewneck sweatshirt
+hooded jacket
+raglan sleeve
+bell sleeve
+cap sleeve
+drop shoulder
+boxy fit
+relaxed fit
+baggy
+slouchy
+fitted
+pleated pants
+ruffled skirt
+sheer top
+mesh top
+crochet top
+sequin dress
+tweed jacket
+boucle coat
+velvet dress
+faux fur coat
+canvas jacket
+nylon jacket
+fleece jacket
+sherpa jacket
+herringbone coat
+houndstooth blazer
+argyle sweater
+graphic print tee
+color blocking
+cutout dress
+distressed jeans
+ripped jeans
+frayed denim
+cargo pants
+utility jacket
+coquette
+balletcore
+gorpcore
+cottagecore
+goth
+punk
+grunge
+techwear
+y2k
+old money
+quiet luxury
+korean style
+normcore
+

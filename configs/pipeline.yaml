@@ -386,7 +386,7 @@ sources:
     clip_model: "ViT-B-32"
     clip_pretrained: "openai"
     clip_top_k: 3
-    labels_path: "data/aux/clip_labels.txt"
+    labels_path: "configs/clip_labels.txt"
   reddit_images:
     subreddits:
       - "fashion"
@@ -419,7 +419,7 @@ sources:
     clip_model: "ViT-B-32"
     clip_pretrained: "openai"
     clip_top_k: 3
-    labels_path: "data/aux/clip_labels.txt"
+    labels_path: "configs/clip_labels.txt"
   flickr_public:
     url: "https://www.flickr.com/services/feeds/photos_public.gne"
     tags:
@@ -442,7 +442,7 @@ sources:
     clip_model: "ViT-B-32"
     clip_pretrained: "openai"
     clip_top_k: 3
-    labels_path: "data/aux/clip_labels.txt"
+    labels_path: "configs/clip_labels.txt"
   mmfashion:
     root_dir: "data/images"
     glob: "**/*.jpg"
@@ -536,7 +536,7 @@ sources:
     clip_model: "ViT-B-32"
     clip_pretrained: "openai"
     clip_top_k: 3
-    labels_path: "data/aux/clip_labels.txt"
+    labels_path: "configs/clip_labels.txt"
     request_sleep_seconds: 0.2
     max_retries: 0
     retry_wait_seconds: 2
@@ -560,7 +560,7 @@ image_trends:
   use_clip: true
   use_opencv: true
   clip:
-    labels_path: "data/aux/clip_labels.txt"
+    labels_path: "configs/clip_labels.txt"
     clip_model: "ViT-B-32"
     clip_pretrained: "openai"
     clip_top_k: 4

@@ -1,0 +1,146 @@
+FASHION TREND PREDICTOR - FINAL WORKFLOW REPORT
+================================================
+
+Overview
+--------
+This project builds a multi-source fashion trend pipeline that combines
+text and images. It produces weekly trend indices, trend de-duplication,
+category+attribute trend labels, and forecasting outputs (Prophet/ARIMA).
+The final artifacts used for submission are stored in:
+  - final/image_trends/
+  - final/models/
+  - final/visuals/
+
+
+FINAL WORKFLOW (END-TO-END)
+---------------------------
+1) Data Sources and Collection
+   - Text sources: Reddit, Google Trends (keywords + related expansion).
+   - Image sources: Reddit images, Twitter images, Flickr public feed.
+   - Config: configs/pipeline.yaml
+   - Rationale: images + captions drive category/attribute discovery.
+
+2) Text Signal Processing (Trend IDs)
+   - Extract keywords/phrases from titles and bodies.
+   - Filter with fashion lexicon + optional semantic similarity.
+   - Cluster similar trend IDs (TF-IDF + cosine) to reduce clutter.
+   - Score trends (decay, growth, breadth bonus) and stage them.
+
+3) Image Feature Pipeline
+   - CLIP: assigns multiple fashion labels per image.
+   - MMFashion: predicts coarse category + attributes.
+   - OpenCV: dominant color extraction.
+   - Output: image_features.csv (per image, rich attributes).
+
+4) Category + Attribute (Mid-Level Trend Labels)
+   - Combine CLIP + MMFashion to create "category_attr"
+     examples: "pleated dress", "wide leg jeans", "tweed jacket".
+   - Drop unknowns to keep labels interpretable.
+
+5) Weekly Trend Index
+   - Aggregate images into weekly trend_score and image_count.
+   - Dimensions: category, category_attr, color, pattern, and more.
+   - Output: image_trend_index.csv (weekly time series).
+
+6) Forecasting Models (Final)
+   - Prophet and ARIMA predict future trend_score per category_attr.
+   - Backtest metrics on holdout weeks computed from category (stable).
+   - Output:
+     - final/models/category_forecasts_prophet.csv
+     - final/models/category_forecasts_arima.csv
+     - final/models/forecast_metrics.csv
+
+7) Embedding Clustering
+   - KMeans on CLIP embeddings to group similar trend aesthetics.
+   - Output: final/models/trend_embedding_clusters.csv
+
+8) Visualizations (Final)
+   - Clean, presentation-ready charts in final/visuals/:
+     - Trend time series, heatmap, top movers
+     - Forecast plots and metrics table
+     - Category/attribute breakdown, colors, patterns, clusters
+
+
+FINAL OUTPUT LOCATIONS
+----------------------
+Final images + trends:
+  - final/image_trends/image_features.csv
+  - final/image_trends/image_trend_index.csv
+  - final/image_trends/image_embeddings.npy
+  - final/image_trends/image_embeddings_index.csv
+
+Final models:
+  - final/models/category_forecasts_prophet.csv
+  - final/models/category_forecasts_arima.csv
+  - final/models/forecast_metrics.csv
+  - final/models/trend_embedding_clusters.csv
+  - final/models/modeling_meta.json
+
+Final visuals:
+  - final/visuals/*.png (clean charts for interpretation)
+
+
+KEY CONFIG CHOICES
+------------------
+- category_attr forecasting (mid-level labels for interpretability).
+- classification disabled (insufficient data; forecasting is the focus).
+- backtest metrics on category (more stable than category_attr).
+- unknown cleaning enabled for features and trend index.
+- expanded CLIP labels to include aesthetics, fabrics, fits, details.
+
+
+TRIALS, ERRORS, AND ITERATIONS (SUMMARY)
+----------------------------------------
+1) Noisy trend IDs (text only)
+   - Issue: numeric or unrelated trend IDs.
+   - Fix: fashion lexicon + semantic filter + trend clustering.
+
+2) Pinterest Trends failures
+   - Issue: parser failed / 404 / missing data.
+   - Fix: disabled Pinterest and moved to other sources.
+
+3) spaCy not installed
+   - Issue: semantic filter failed without spaCy model.
+   - Fix: fallback to lexicon-only filter when spaCy missing.
+
+4) Image pipeline with MMFashion setup errors
+   - Missing library / dependency conflicts / pretrained checkpoints.
+   - Resolved by installing mmfashion, correct mmcv version,
+     adding checkpoint path and labels, and tuning configs.
+   - Fixed PIL Image.ANTIALIAS deprecation by adjusting code path.
+
+5) Insufficient trends / too generic labels
+   - Issue: outputs like "shirt", "pants" only.
+   - Fix: combine category + attribute using CLIP + MMFashion to create
+     mid-level labels (e.g., "pleated dress", "wide leg jeans").
+
+6) Sparse time series for ML models
+   - Issue: classification metrics and feature importance were near zero.
+   - Fix: disable classification; focus on forecasting; increase data window.
+
+7) Too few backtest rows for forecast metrics
+   - Issue: metrics file had only a couple of rows.
+   - Fix: collect older images, increase max_images and time range;
+     compute metrics on category (stable), forecast on category_attr.
+
+8) Visuals not clean (overlap, clutter)
+   - Issue: legends and labels overlapping.
+   - Fix: smaller top-N, wrapped labels, external legends,
+     small multiples for forecast plots, formatted metric table.
+
+
+CURRENT LIMITATIONS
+-------------------
+- Some categories still have few weekly points; metrics are limited.
+- Forecast metrics improve with more historical data.
+- Larger or longer data collection (6-12 months) will yield stronger results.
+
+
+FINAL STATUS
+------------
+Pipeline is complete and stable for submission:
+- Clean trend labels
+- Weekly aggregation
+- Forecasting with metrics
+- Clustered embeddings
+- Publication-ready visualizations
