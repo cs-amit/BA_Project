@@ -18,3 +18,5 @@ mmfashion/data/*
 reports/*
 !reports/.gitkeep
 .env
+
+final/visuals/
